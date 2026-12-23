@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: etudiant
+  namespace: ex-41123299
+data:
+  MATRICULE: "41123299"
+  NOM_COMPLET: "Abdou Karime THIAM"
+  COULEUR: "slateblue"
