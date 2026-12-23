@@ -1,54 +1,48 @@
-# Devoir Kubernetes — DevOps avancé (M2 / Ingénieur 2, ISI Dakar)
+# Devoir Kubernetes ISI Dakar - Matricule 41123299
 
-| Champ | À compléter |
+## Identité
+- **Nom :** Abdou Karime THIAM
+- **Matricule :** 41123299
+- **Groupe :** ISI Dakar
+
+## Cluster
+- **Outil :** Docker Desktop Kubernetes v1.36.1
+- **Contexte :** docker-desktop
+- **Nœud :** desktop-control-plane (IP: 172.23.0.2)
+
+## Paramètres (depuis scripts/params.sh)
+- NS=ex-41123299
+- API_REPLICAS=4
+- API_MEM_LIMIT=160Mi
+- NODEPORT_FRONT=30399
+- NODEPORT_ADMINER=31399
+- DB_NAME=isi_41123299
+- COULEUR=slateblue
+- PANNE=3
+- NOEUD=desktop-control-plane
+
+## Branche Git
+- **Branche :** develop
+- **Tag final :** rendu
+- **Commits :** 6 commits (ex0 à chore: proof files)
+
+## Preuves (preuves/)
+| Fichier | Description |
 |---|---|
-| Nom et prénom | |
-| Matricule | |
-| Cluster utilisé | Rancher Desktop / Docker Desktop |
-| Empreinte n° 1 (début) | |
-| Empreinte n° 2 (après reconstruction) | |
+| `preuves/empreinte-s1.txt` | EMPREINTE 1 = `6c85c8640714` |
+| `preuves/empreinte-s2.txt` | EMPREINTE 2 = `bea6d6499539` |
+| `preuves/session.log` | Journal complet session |
+| `preuves/chronologie.md` | Chronologie détaillée |
+| `preuves/charge.log` | Log génération charge |
+| `preuves/C01.txt` → `C21.txt` | Captures kubectl (21 captures) |
 
-> Le sujet complet (consignes, exercices, barème) est fourni par l'enseignant.
-> Ce dépôt contient les scripts dont vous avez besoin. **Ne modifiez pas `scripts/`.**
+## Manifestes k8s (7 fichiers)
+- `k8s/00-namespace.yaml` à `k8s/60-expert.yaml`
 
-## Démarrer
+## Notes importantes
+- **NetworkPolicy :** Docker Desktop n'applique pas NetworkPolicy (Q6)
+- **PANNE=3 :** Worker créé `/tmp/pret` au lieu de `/tmp/ready`, corrigé en readinessProbe `cat /tmp/pret`
+- **Identity :** Toujours présente dans tous les manifests et captures
 
-Terminal **bash** obligatoire : WSL2 (Ubuntu) sous Windows, `bash` sous macOS, terminal standard sous Linux.
-Kubernetes doit être activé dans Rancher Desktop (recommandé) ou Docker Desktop.
-
-```bash
-git clone https://github.com/<votre-compte>/devoir-k8s-<matricule>.git
-cd devoir-k8s-<matricule>
-git config user.name "Prénom NOM"; git config user.email "vous@exemple.sn"
-script -q preuves/session.log                 # journal : obligatoire, à garder ouvert
-source scripts/params.sh <matricule>          # paramètres personnels + invite personnalisée
-./scripts/setup-cluster.sh                     # StorageClass + metrics-server
-kubectl apply -f k8s/00-namespace.yaml
-./scripts/empreinte.sh 1
-```
-
-Reconstruction (fin de l'exercice 3) :
-
-```bash
-kubectl delete ns $NS --wait
-kubectl apply -f k8s/00-namespace.yaml && bash k8s/02-secret.sh && kubectl apply -f k8s/
-./scripts/empreinte.sh 2
-```
-
-Vous pouvez commiter depuis le journal. À la fin, tapez `exit` pour fermer le journal, puis faites le dernier commit.
-
-## Organisation du dépôt
-
-| Dossier | Contenu |
-|---|---|
-| `scripts/` | scripts fournis (paramètres, préparation, empreinte, panne) |
-| `k8s/` | **vos** manifestes, un fichier par exercice, préfixés : `00-`, `01-`, `02-`, `10-`, `20-`, `30-`, `40-`, `41-`, `50-`, `60-` |
-| `preuves/` | journaux `session-*.log`, `empreinte-s*.txt`, `charge.log`, `chronologie.md` |
-| `rapport/` | `rapport-<matricule>.pdf` (captures + réponses) |
-
-## Règles de commit
-
-- Au moins **un commit par exercice**, message `exN : …`, poussé immédiatement (`git push`).
-- Poussez régulièrement : seuls les commits poussés pendant le créneau comptent.
-- Aucun mot de passe ni jeton dans le dépôt.
-- Le dernier commit porte le tag `rendu` : `git tag rendu && git push --tags`.
+## Lien vers le dépôt
+https://github.com/AKS-Design004/devoir-k8s-depot-etudiant/tree/develop
