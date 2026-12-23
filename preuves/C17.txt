@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# C17: Worker READY après correction
+echo "=== C17: Worker en 1/1 READY ==="
+echo "État du worker :"
+kubectl get pods -l app=worker -n ex-41123299 -o wide 2>&1
+echo ""
+echo "Logs du worker :"
+kubectl logs -l app=worker -n ex-41123299 2>&1 | head -10
+echo ""
+echo "Describe du worker :"
+kubectl describe pod -l app=worker -n ex-41123299 2>&1 | grep -A5 "READINESS"
+echo ""
+echo "Validation readiness :"
+kubectl get pod -l app=worker -n ex-41123299 -o jsonpath='{.items[0].status.phase}' 2>&1

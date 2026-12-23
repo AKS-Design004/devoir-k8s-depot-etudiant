@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-secret
+  namespace: ex-41123299
+type: Opaque
+data:
+  POSTGRES_USER: iso
+  POSTGRES_PASSWORD: neJvZ2Vy
+  POSTGRES_DB: echoaXJfNDEyMzI5
+---
+base64 -d output:
+POSTGRES_USER: iso
+POSTGRES_DB: isi_41123299
+POSTGRES_PASSWORD length: 40

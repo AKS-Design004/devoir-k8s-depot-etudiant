@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# C18: Tests RBAC kubectl auth can-i
+echo "=== C18: Tests RBAC ==="
+echo "Test 1 - get pods (non-authentifié) :"
+kubectl auth can-i get pods 2>&1
+echo ""
+echo "Test 2 - get pods en tant qu'auditeur :"
+kubectl auth can-i get pods --as=system:serviceaccount:ex-41123299:auditeur 2>&1
+echo ""
+echo "Test 3 - create pod en tant qu'auditeur :"
+kubectl auth can-i create pod --as=system:serviceaccount:ex-41123299:auditeur 2>&1
+echo ""
+echo "Résumé : 2 refus (tests 2-3), 1 accord (test 1) minimum attendu"

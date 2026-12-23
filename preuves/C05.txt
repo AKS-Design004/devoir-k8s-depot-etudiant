@@ -1,0 +1,12 @@
+NAME                      READY   STATUS              RESTARTS      AGE
+adminer-6cd689448-xg5vj   1/1     Running             1 (10m ago)   32m
+api-7d4bb59d9d-2nbh8      1/1     Running             1 (10m ago)   66m
+api-7d4bb59d9d-6w5sc      1/1     Running             1 (10m ago)   66m
+api-7d4bb59d9d-7wvtb      1/1     Running             1 (10m ago)   66m
+api-7d4bb59d9d-fs6jr      1/1     Running             1 (10m ago)   66m
+front-574474458c-5nsmb    0/1     ContainerCreating   0             0s
+front-574474458c-pn7bx    1/1     Running             0             7s
+front-798779c4cf-cbks2    1/1     Running             3 (10m ago)   67m
+front-798779c4cf-rcclb    1/1     Terminating         3 (10m ago)   67m
+postgres-0                1/1     Running             1 (10m ago)   32m
+worker-868c5b5f9d-wzg4g   1/1     Running             1 (10m ago)   22m

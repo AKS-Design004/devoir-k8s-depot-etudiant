@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# C16: Symptôme PANNE=3 - Worker pas en READY
+echo "=== C16: Symptôme Worker PANNE=3 ==="
+echo "État du worker :"
+kubectl get pods -l app=worker -n ex-41123299 -o wide 2>&1
+echo ""
+echo "Describe worker :"
+kubectl describe pod -l app=worker -n ex-41123299 2>&1 | head -30
+echo ""
+echo "Events liés à la readiness :"
+kubectl get events -n ex-41123299 --field-selector reason=FailedScheduling,type=Normal 2>&1 | head -10
+echo ""
+echo "Description du readiness probe du worker :"
+kubectl get deployment/worker -n ex-41123299 -o jsonpath='{.spec.template.spec.containers[0].readinessProbe}' 2>&1

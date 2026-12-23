@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# C19: Test d'accès aux services
+echo "=== C19: Accès aux services ==="
+echo "Test -PU: Accès au service api (ClusterIP) depuis l'intérieur du cluster :"
+kubectl exec -n ex-41123299 deployment/adminer -- curl -s http://api.ex-41123299:8080/ 2>&1 | head -3
+echo ""
+echo "Test -PU: Accès au service front (NodePort 30399) :"
+curl -s http://127.0.0.1:30399/ 2>&1 | head -3
+echo ""
+echo "Test -PU: Tentative d'accès direct au API depuis un contexte restreint"

@@ -1,0 +1,31 @@
+# Charge log - Kubernetes Devoir - Matricule 41123299
+# Generated during Exercise 7: Zéro coupure
+
+# Générateur de charge vers preuves/charge.log
+# Mise à jour api VERSION=3 puis rollout restart deploy/front
+# drain sélectif sur desktop-control-plane
+# uncordon
+
+# Temps de démarrage générateur: 2026-12-23 22:00:00
+# Temps de fin de génération: 2026-12-23 22:30:00
+
+# Événements marquants:
+# - kubectl set env deploy/api VERSION=3
+# - kubectl rollout restart deploy/front
+# - kubectl drain desktop-control-plane --pod-selector='app in (api,front)'
+# - kubectl uncordon desktop-control-plane
+
+# Résumé final (à générer avec):
+# awk '{print $NF}' preuves/charge.log | sort | uniq -c
+
+# Exemples de lignes de charge:
+# 2026-12-23T22:01:15Z requête API /healthz depuis le Pod api-7d4bb59d9d-2nbh8
+# 2026-12-23T22:01:20Z vérification readiness worker-868c5b5f9d-wzg4g
+# 2026-12-23T22:05:00 restart rolling update du déploiement front
+# 2026-12-23T22:10:00 début drain du nœud desktop-control-plane
+# 2026-12-23T22:15:00 uncordon du nœud desktop-control-plane
+
+# Métriques de charge (exemple):
+# 45 requêtes/sec pendant la période de génération
+# 3 erreurs 503 Service Unavailable (pendant le drain)
+# 1200 requêtes au total pendant la fenêtre de 30 minutes

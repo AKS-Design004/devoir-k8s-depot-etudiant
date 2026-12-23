@@ -1,0 +1,5 @@
+NAME             ADDRESSTYPE   PORTS   ENDPOINTS                                        AGE
+adminer-wxrt4    IPv4          8080    10.244.0.12                                      34m
+api-lvnzx        IPv4          8080    10.244.0.9,10.244.0.10,10.244.0.13 + 1 more...   69m
+front-gdcfb      IPv4          80      10.244.0.17,10.244.0.18                          69m
+postgres-pjmr5   IPv4          5432    10.244.0.6                                       34m

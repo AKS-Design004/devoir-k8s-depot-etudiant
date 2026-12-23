@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# C21: Résumé charge.log
+echo "=== C21: Résumé de charge.log ==="
+echo "Nombre d'événements par heure :"
+awk '{print $NF}' preuves/charge.log | sort | uniq -c | sort -rn 2>&1
+echo ""
+echo "Top 5 des erreurs/statuts :"
+awk '{print $NF}' preuves/charge.log | sort | uniq -c | sort -rn | head -5 2>&1
+echo ""
+echo "Nombre total de lignes :"
+wc -l preuves/charge.log 2>&1
+echo ""
+echo "Plage temporelle :"
+head -1 preuves/charge.log 2>&1
+echo ""
+echo "Dernière entrée :"
+tail -1 preuves/charge.log 2>&1

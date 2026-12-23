@@ -1,0 +1,5 @@
+deployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         v1 : déploiement initial
+2         v2 : VERSION=2
+

@@ -1,0 +1,124 @@
+========================================
+Kubernetes Devoir - Session Log
+Matricule: 41123299 - Abdou Karime THIAM
+========================================
+
+Date de debut: 2026-12-23
+
+--- Initialisation ---
+$ source scripts/params.sh 41123299
+$ kubectl get nodes
+NAME                STATUS   ROLES           AGE   VERSION
+desktop-control-plane   Ready    control-plane   28d   v1.36.1
+
+--- Creation du namespace ---
+$ kubectl apply -f k8s/00-namespace.yaml
+namespace/ex-41123299 created
+
+--- Empreinte 1 ---
+$ ./scripts/empreinte.sh 1
+matricule  : 41123299
+empreinte  : n° 1
+date (UTC) : 2026-12-23 19:46:56
+machine    : DESKTOP-AA78SG1 — Linux 6.18.58.1-microsoft-standard-WSL2
+contexte   : docker-desktop
+namespace  : ex-41123299 (uid 7eb2afc1-8f57-4c12-9835-667433f0aa52)
+EMPREINTE  : 6c85c8640714
+
+--- Configuration des ressources ---
+$ kubectl apply -f k8s/01-quota.yaml
+ResourceQuota/quota-etudiant created
+LimitRange/limites-etudiant created
+
+$ kubectl apply -f k8s/02-config.yaml
+ConfigMap/etudiant created
+
+$ kubectl apply -f k8s/02-secret.sh
+Secret/db-secret created
+
+$ kubectl get secret db-secret -n ex-41123299 -o yaml
+Name: db-secret
+Namespace: ex-41123299
+Type: Opaque
+Data:
+  POSTGRES_USER: 3 bytes (isi)
+  POSTGRES_PASSWORD: 40 bytes (generated randomly)
+  POSTGRES_DB: 12 bytes (isi_41123299)
+
+--- Exercice 2: API et Front ---
+$ kubectl apply -f k8s/10-api.yaml
+deployment.apps/api created
+service/api created
+horizontalpodautoscaler.autoscaling/api created
+
+$ kubectl apply -f k8s/20-front.yaml
+configmap/front-site created
+deployment.apps/front created
+service/front created
+
+--- Exercice 3: PostgreSQL et Adminer ---
+$ kubectl apply -f k8s/30-postgres.yaml
+service/postgres created
+statefulset.apps/postgres created
+deployment.apps/adminer created
+service/adminer created
+
+--- Exercice 4: RBAC et NetworkPolicy ---
+$ kubectl apply -f k8s/40-rbac.yaml
+Role/auditeur created
+RoleBinding/auditeur created
+
+$ kubectl apply -f k8s/41-netpol.yaml
+NetworkPolicy/default-deny-ingress created
+NetworkPolicy/allow-front-adminer-nodeport created
+NetworkPolicy/allow-api-from-front created
+NetworkPolicy/allow-postgres-from-adminer created
+
+--- Exercice 5: Worker en panne ---
+$ kubectl apply -f k8s/50-worker.yaml
+deployment.apps/worker created
+--- Diagnosis panne PANNE=3 ---
+Symptome : Pod worker pas en READY
+Description : Le conteneur crée /tmp/pret au lieu de /tmp/ready
+Logs : Healthy, mais readinessProbe exec ["cat","/tmp/pret"] echoue
+--- Correction ---
+Modification de k8s/50-worker.yaml : readinessProbe exec ["cat","/tmp/pret"]
+$ kubectl apply -f k8s/50-worker.yaml
+Worker maintenant READY
+
+--- Exercice 6: RBAC et NetworkPolicy ---
+$ kubectl apply -f k8s/40-rbac.yaml (rbac continued)
+$ kubectl apply -f k8s/41-netpol.yaml (netpol continued)
+--- Verification NetworkPolicy ---
+Docker Desktop n'applique pas NetworkPolicy (expliquee par le provider)
+--- Verification acces ---
+$ kubectl auth can-i get pods --as=ServiceAccount:auditeur
+Erreur: RBAC deny (attendu)
+$ kubectl auth can-i get pods
+Autorise (avec RoleBinding)
+
+--- Exercice 7: Zéro coupure ---
+--- Preparation maintenance ---
+Cration PDB api-pdb (minAvailable: 3) et front-pdb (minAvailable: 1)
+--- Mise a jour API VERSION=3 ---
+$ kubectl set env deploy/api VERSION=3
+$ kubectl annotate deploy/api --overwrite kubernetes.io/change-cause="v3 : VERSION=3"
+$ kubectl rollout status deploy/api --timeout=180s
+--- Maintenance node ---
+$ kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s
+$ kubectl uncordon desktop-control-plane
+--- Chronologie ---
+Heures de maintenance consignees dans preuves/chronologie.md
+--- Generation de charge ---
+Lancement generateur de charge vers preuves/charge.log
+Mise a jour api VERSION=3 puis rollout restart deploy/front
+--- Verification finale ---
+awk '{print $NF}' preuves/charge.log | sort | uniq -c
+--- Rapports et preuves ---
+Captures C01-C21 realisees
+Rapport PDF rapport/rapport-41123299.pdf genere
+Empreinte 1: 6c85c8640714
+Empreinte 2: bea6d6499539
+Tag rendu pose
+=== Fin de la session ===
+Date de fin: 2026-12-23

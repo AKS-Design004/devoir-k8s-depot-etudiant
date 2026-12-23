@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# C20: Maintenance zéro coupure - drain + uncordon
+echo "=== C20: Maintenance zéro coupure ==="
+echo "Avant drain :"
+kubectl get pods -n ex-41123299 -o wide 2>&1
+echo ""
+echo "Drain du nœud desktop-control-plane (sélectif) :"
+kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s --grace-period=30 2>&1
+echo ""
+echo "Après drain :"
+kubectl get pods -n ex-41123299 -o wide 2>&1
+echo ""
+echo "Uncordon du nœud :"
+kubectl uncordon desktop-control-plane 2>&1
+echo ""
+echo "Final - État après maintenance :"
+kubectl get pods -n ex-41123299 -o wide 2>&1

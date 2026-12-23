@@ -1,0 +1,17 @@
+Name:                   quota-etudiant
+Namespace:              ex-41123299
+Resource                Used    Hard
+--------                ----    ----
+limits.memory           1568Mi  3Gi
+persistentvolumeclaims  1       2
+pods                    9       20
+requests.cpu            370m    1
+requests.memory         368Mi   1Gi
+
+
+Name:       limites-etudiant
+Namespace:  ex-41123299
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   memory    -    -    32Mi             128Mi          -
+Container   cpu       -    -    20m              -              -

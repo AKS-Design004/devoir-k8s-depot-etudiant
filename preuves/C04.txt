@@ -1,0 +1,8 @@
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                            SELECTOR
+deployment.apps/adminer   1/1     1            1           32m   adminer      public.ecr.aws/docker/library/adminer:4.8.1       app=adminer
+deployment.apps/api       4/4     4            4           67m   api          registry.k8s.io/e2e-test-images/agnhost:2.40      app=api
+deployment.apps/front     2/2     2            2           67m   front        public.ecr.aws/docker/library/nginx:1.27-alpine   app=front
+deployment.apps/worker    1/1     1            1           21m   worker       public.ecr.aws/docker/library/busybox:1.36        app=worker
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/postgres   1/1     32m   postgres     public.ecr.aws/docker/library/postgres:16-alpine
