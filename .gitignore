@@ -1,0 +1,6 @@
+# Ne jamais versionner d'identifiants
+*.kubeconfig
+kubeconfig*
+.token
+*.pem
+.env
