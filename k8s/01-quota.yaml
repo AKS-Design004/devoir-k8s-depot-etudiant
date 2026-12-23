@@ -3,6 +3,8 @@ kind: ResourceQuota
 metadata:
   name: quota-etudiant
   namespace: ex-41123299
+  labels:
+    isi.sn/matricule: "41123299"
 spec:
   hard:
     pods: "20"
@@ -16,6 +18,8 @@ kind: LimitRange
 metadata:
   name: limites-etudiant
   namespace: ex-41123299
+  labels:
+    isi.sn/matricule: "41123299"
 spec:
   limits:
     - type: Container

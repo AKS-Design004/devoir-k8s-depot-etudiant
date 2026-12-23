@@ -3,6 +3,8 @@ kind: ConfigMap
 metadata:
   name: etudiant
   namespace: ex-41123299
+  labels:
+    isi.sn/matricule: "41123299"
 data:
   MATRICULE: "41123299"
   NOM_COMPLET: "Abdou Karime THIAM"
