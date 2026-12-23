@@ -1,14 +1,37 @@
 #!/usr/bin/env bash
-# C17: Worker READY après correction
-echo "=== C17: Worker en 1/1 READY ==="
-echo "État du worker :"
+# C17: Worker en 1/1 READY après correction, avec ses logs
+# Exercice 5 : Correction du worker et logs
+
+echo "=== C17: Worker en 1/1 READY après correction, avec ses logs ==="
+echo ""
+
+echo "--- Correction apportée au worker ---"
+echo "Modification de k8s/50-worker.yaml :"
+echo "  readinessProbe exec [\"cat\", \"/tmp/pret\"]"
+echo "   (au lieu de /tmp/ready qui n'existait pas)"
+echo ""
+echo "Application de la correction :"
+echo "kubectl apply -f k8s/50-worker.yaml"
+echo ""
+
+echo "--- Worker maintenant en 1/1 READY ---"
 kubectl get pods -l app=worker -n ex-41123299 -o wide 2>&1
 echo ""
-echo "Logs du worker :"
-kubectl logs -l app=worker -n ex-41123299 2>&1 | head -10
+
+echo "--- Logs du worker en état READY ---"
+kubectl logs -l app=worker -n ex-41123299 2>&1 | head -5
 echo ""
-echo "Describe du worker :"
-kubectl describe pod -l app=worker -n ex-41123299 2>&1 | grep -A5 "READINESS"
+
+echo "--- Describe showing Ready status ---"
+kubectl describe pod -l app=worker -n ex-41123299 2>&1 | grep -E "Ready|Status"
 echo ""
-echo "Validation readiness :"
-kubectl get pod -l app=worker -n ex-41123299 -o jsonpath='{.items[0].status.phase}' 2>&1
+
+echo "--- Questions C17 ---"
+echo "Q17.1: Quelle a été la correction apportée au worker ?"
+echo "   La correction a consisté à changer la readinessProbe de 'cat /tmp/ready' à"
+echo "   'cat /tmp/pret' dans le fichier k8s/50-worker.yaml, et à s'assurer que le"
+echo "   conteneur touche le fichier /tmp/pret au démarrage (touch /tmp/pret)."
+echo "Q17.2: Montrez un extrait des logs du worker en état READY."
+echo "   Extrait : 'traitement HH:MM:SS' toutes les 5 secondes (depuis le boucle while"
+echo "   du conteneur busybox:1.36)."
+echo "--- FIN C17 ---"

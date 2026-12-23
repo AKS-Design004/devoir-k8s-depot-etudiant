@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# C11: Page modifiée : avant et après rollout restart
+# Exercice 3 : Modification de variable d'environnement et restart
+
+echo "=== C11: Page modifiée : avant et après rollout restart ==="
+echo ""
+
+echo "--- Avant rollout restart : configuration actuelle ---"
+kubectl get deployment/front -n ex-41123299 -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="VERSION")].value}' 2>&1
+echo ""
+
+echo "--- Modification de la variable d'environnement VERSION ---"
+kubectl set env deployment/front -n ex-41123299 VERSION=99 2>&1
+echo ""
+
+echo "--- Après restart : nouvelle configuration ---"
+kubectl rollout restart deployment/front -n ex-41123299 2>&1
+kubectl rollout status deployment/front -n ex-41123299 2>&1
+echo ""
+
+echo "--- VERSION finale via jsonpath ---"
+kubectl get deployment/front -n ex-41123299 -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="VERSION")].value}' 2>&1
+echo ""
+
+echo "--- Questions C11 ---"
+echo "Q11.1: Quelle commande a été utilisée pour modifier la variable d'environnement ?"
+echo "   La commande kubectl set env deployment/front VERSION=99 a été utilisée"
+echo "Q11.2: Quel a été l'effecteur de la modification après le restart ?"
+echo "   Les nouveaux pods ont été recréés avec la nouvelle configuration VERSION=99"
+echo "--- FIN C11 ---"

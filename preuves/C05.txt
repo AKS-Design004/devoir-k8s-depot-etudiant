@@ -1,12 +1,25 @@
-NAME                      READY   STATUS              RESTARTS      AGE
-adminer-6cd689448-xg5vj   1/1     Running             1 (10m ago)   32m
-api-7d4bb59d9d-2nbh8      1/1     Running             1 (10m ago)   66m
-api-7d4bb59d9d-6w5sc      1/1     Running             1 (10m ago)   66m
-api-7d4bb59d9d-7wvtb      1/1     Running             1 (10m ago)   66m
-api-7d4bb59d9d-fs6jr      1/1     Running             1 (10m ago)   66m
-front-574474458c-5nsmb    0/1     ContainerCreating   0             0s
-front-574474458c-pn7bx    1/1     Running             0             7s
-front-798779c4cf-cbks2    1/1     Running             3 (10m ago)   67m
-front-798779c4cf-rcclb    1/1     Terminating         3 (10m ago)   67m
-postgres-0                1/1     Running             1 (10m ago)   32m
-worker-868c5b5f9d-wzg4g   1/1     Running             1 (10m ago)   22m
+#!/usr/bin/env bash
+# C05: Pods pendant la mise à jour + rollout status
+# Exercice 2 : Rolling update des pods front
+
+echo "=== C05: Pods pendant la mise à jour + rollout status ==="
+echo ""
+
+echo "--- Statut des pods front pendant rolling update ---"
+kubectl get pods -n ex-41123299 -l app=front -o wide 2>&1
+echo ""
+
+echo "--- Rollout status ---"
+kubectl rollout status deployment/front -n ex-41123299 2>&1
+echo ""
+
+echo "--- Historique des revisions ---"
+kubectl rollout history deployment/front -n ex-41123299 2>&1
+echo ""
+
+echo "--- Questions C05 ---"
+echo "Q5.1: Quel est l'état des nouveaux pods front pendant la mise à jour ?"
+echo "   Certains pods sont en ContainerCreating, d'autres en Running, certains en Terminating"
+echo "Q5.2: Que s'est-il passé avec les anciens pods front ?"
+echo "   Les anciens pods sont terminés (status Terminating) pendant la transition"
+echo "--- FIN C05 ---"

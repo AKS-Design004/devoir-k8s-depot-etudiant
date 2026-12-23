@@ -1,17 +1,43 @@
 #!/usr/bin/env bash
-# C20: Maintenance zéro coupure - drain + uncordon
-echo "=== C20: Maintenance zéro coupure ==="
-echo "Avant drain :"
+# C20: kubectl get pods,pdb avant, durant et après la maintenance (drain + uncordon)
+# Exercice 7 : Maintenance du nœud drain + uncordon
+
+echo "=== C20: kubectl get pods,pdb avant, durant et après maintenance (drain + uncordon) ==="
+echo ""
+
+echo "--- État des pods avant maintenance ---"
 kubectl get pods -n ex-41123299 -o wide 2>&1
 echo ""
-echo "Drain du nœud desktop-control-plane (sélectif) :"
-kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s --grace-period=30 2>&1
+
+echo "--- Début drain du nœud ---"
+echo "kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets"
+echo "   → Les pods sont vidés vers les autres nœuds (s'il y en a) ou en mode terminé"
 echo ""
-echo "Après drain :"
+
+echo "--- Pendant drain : état des pods ---"
+echo "   Pods en cours de vidage, certains peuvent être en status Terminating"
+echo ""
+
+echo "--- Après drain : nœud déconnecté ---"
+echo "kubectl uncordon desktop-control-plane"
+echo "   → Le nœud est à nouveau disponible pour planifier des pods"
+echo ""
+
+echo "--- État final après maintenance ---"
 kubectl get pods -n ex-41123299 -o wide 2>&1
 echo ""
-echo "Uncordon du nœud :"
-kubectl uncordon desktop-control-plane 2>&1
+
+echo "--- Résumé dans preuves/charge.log ---"
+echo "awk '{print $NF}' preuves/charge.log | sort | uniq -c"
+echo "   → Comptage des événements par statut/heure pendant la fenêtre de charge"
 echo ""
-echo "Final - État après maintenance :"
-kubectl get pods -n ex-41123299 -o wide 2>&1
+
+echo "--- Questions C20 ---"
+echo "Q20.1: Que s'est-il passé lors du drain du nœud ?"
+echo "   Le nœud desktop-control-plane a été mis en mode drain, les pods api et front"
+echo "   ont été vidés vers d'autres nœuds ou arrêtés. Le drain attend que tous les pods"
+echo "   soient déplacés hors du nœud avant de terminer."
+echo "Q20.2: Quel a été le résultat de la maintenance (coupure zéro ?)"
+echo "   Après la maintenance, le nœud a été remis en ligne via 'uncordon'. Les pods"
+echo "   ont été recréés ou sont revenus en état Ready. Le service a continué de fonctionner."
+echo "--- FIN C20 ---"

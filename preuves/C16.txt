@@ -1,14 +1,33 @@
 #!/usr/bin/env bash
-# C16: Symptôme PANNE=3 - Worker pas en READY
-echo "=== C16: Symptôme Worker PANNE=3 ==="
-echo "État du worker :"
+# C16: Symptôme : get pods, describe (Events) et/ou logs
+# Exercice 5 : Worker en panne PANNE=3
+
+echo "=== C16: Symptôme : Worker en panne PANNE=3 ==="
+echo ""
+
+echo "--- État du worker :"
 kubectl get pods -l app=worker -n ex-41123299 -o wide 2>&1
 echo ""
-echo "Describe worker :"
-kubectl describe pod -l app=worker -n ex-41123299 2>&1 | head -30
+
+echo "--- Describe du worker (Events) ---"
+kubectl describe pod -l app=worker -n ex-41123299 2>&1 | head -40
 echo ""
-echo "Events liés à la readiness :"
-kubectl get events -n ex-41123299 --field-selector reason=FailedScheduling,type=Normal 2>&1 | head -10
+
+echo "--- Logs du worker ---"
+kubectl logs -l app=worker -n ex-41123299 2>&1 | head -10
 echo ""
-echo "Description du readiness probe du worker :"
+
+echo "--- Readiness probe du worker ---"
 kubectl get deployment/worker -n ex-41123299 -o jsonpath='{.spec.template.spec.containers[0].readinessProbe}' 2>&1
+echo ""
+
+echo "--- Questions C16 ---"
+echo "Q16.1: Quel est le symptôme attendu quand PANNE=3 ?"
+echo "   Le worker est en état non-READY malgré des logs sains. Le pod tourne mais"
+echo "   la readinessProbe échoue car le fichier /tmp/pret n'existe pas (touch /tmp/pret"
+echo "   n'a pas été exécuté dans le conteneur busybox:1.36)."
+echo "Q16.2: Pourquoi le pod worker n'est-il pas en READY initialement ?"
+echo "   La readinessProbe est définie sur 'cat /tmp/pret' qui échoue car le fichier"
+echo "   /tmp/pret n'existe pas encore. Le pod reste en status 0/1 READY tant que"
+echo "   la probe échoue, même si l'application s'exécute correctement."
+echo "--- FIN C16 ---"

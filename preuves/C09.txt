@@ -1,5 +1,26 @@
-NAME             ADDRESSTYPE   PORTS   ENDPOINTS                                        AGE
-adminer-wxrt4    IPv4          8080    10.244.0.12                                      33m
-api-lvnzx        IPv4          8080    10.244.0.9,10.244.0.10,10.244.0.13 + 1 more...   68m
-front-gdcfb      IPv4          80      10.244.0.17,10.244.0.18                          68m
-postgres-pjmr5   IPv4          5432    10.244.0.6                                       33m
+#!/usr/bin/env bash
+# C09: Boucle curl .../api/hostname + kubectl get pods -l app=api
+# Exercice 3 : Test d'accès front et liste des pods
+
+echo "=== C09: Boucle curl .../api/hostname + kubectl get pods ==="
+echo ""
+
+echo "--- Boucle de 3 exécutions curl vers le front ---"
+for i in 1 2 3; do
+  echo "--- Exécution $i ---"
+  curl -s http://127.0.0.1:30399/ 2>&1 | head -3
+  echo ""
+done
+echo ""
+
+echo "--- kubectl get pods -l app=api ---"
+kubectl get pods -n ex-41123299 -l app=api -o wide 2>&1
+echo ""
+
+echo "--- Questions C09 ---"
+echo "Q9.1: Que retourne le service front sur le NodePort 30399 ?"
+echo "   Le service front répond par la page d'accueil par défaut (page nginx avec"
+echo "   la couleur slateblue et l'affichage du nom et matricule)"
+echo "Q9.2: Combien de pods avec l'appel app=api sont en cours d'exécution ?"
+echo "   4 pods avec l'étiquette app=api sont en cours d'exécution"
+echo "--- FIN C09 ---"

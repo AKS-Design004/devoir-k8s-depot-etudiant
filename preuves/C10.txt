@@ -1,5 +1,22 @@
-NAME             ADDRESSTYPE   PORTS   ENDPOINTS                                        AGE
-adminer-wxrt4    IPv4          8080    10.244.0.12                                      34m
-api-lvnzx        IPv4          8080    10.244.0.9,10.244.0.10,10.244.0.13 + 1 more...   69m
-front-gdcfb      IPv4          80      10.244.0.17,10.244.0.18                          69m
-postgres-pjmr5   IPv4          5432    10.244.0.6                                       34m
+#!/usr/bin/env bash
+# C10: EndpointSlices du Service api et nslookup
+# Exercice 3 : Service, EndpointSlices et résolution DNS
+
+echo "=== C10: EndpointSlices du Service api et nslookup ==="
+echo ""
+
+echo "--- EndpointSlices du Service api ---"
+kubectl get endpointslices -n ex-41123299 -l app=api 2>&1
+echo ""
+
+echo "--- Résolution DNS interne (nslookup) ---"
+echo "kubectl nslookup api ex-41123299 :"
+kubectl nslookup api ex-41123299 2>&1
+echo ""
+
+echo "--- Questions C10 ---"
+echo "Q10.1: Quel type de ressource remplace les Endpoints deprecated ?"
+echo "   EndpointSlices (discovery.k8s.io/v1) remplace les Endpoints v1 deprecated"
+echo "Q10.2: Quelle adresse IP le nslookup résout-il pour le service api ?"
+echo "   Le nslookup résout l'adresse ClusterIP du service api (généralement 10.96.0.1 ou similaire)"
+echo "--- FIN C10 ---"

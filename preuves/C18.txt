@@ -1,13 +1,38 @@
 #!/usr/bin/env bash
-# C18: Tests RBAC kubectl auth can-i
-echo "=== C18: Tests RBAC ==="
-echo "Test 1 - get pods (non-authentifié) :"
+# C18: kubectl auth can-i : 3 tests (2 refus, 1 accord minimum)
+# Exercice 6 : Tests d'autorisation RBAC
+
+echo "=== C18: kubectl auth can-i : 3 tests (2 refus, 1 accord minimum) ==="
+echo ""
+
+echo "--- Test 1 : kubectl auth can-i get pods ---"
 kubectl auth can-i get pods 2>&1
 echo ""
-echo "Test 2 - get pods en tant qu'auditeur :"
+
+echo "--- Test 2 : kubectl auth can-i get pods --as=system:serviceaccount:ex-41123299:auditeur ---"
 kubectl auth can-i get pods --as=system:serviceaccount:ex-41123299:auditeur 2>&1
 echo ""
-echo "Test 3 - create pod en tant qu'auditeur :"
+
+echo "--- Test 3 : kubectl auth can-i create pod --as=auditeur ---"
 kubectl auth can-i create pod --as=system:serviceaccount:ex-41123299:auditeur 2>&1
 echo ""
-echo "Résumé : 2 refus (tests 2-3), 1 accord (test 1) minimum attendu"
+
+echo "--- Résumé : 2 refus, 1 accord minimum attendu ---"
+echo "Analyse :"
+echo "  Test 1 (utilisateur normal) : 'yes' = accord"
+echo "  Test 2 (auditeur) : 'no' = refus (pas droit de voir les pods)"
+echo "  Test 3 (auditeur create pod) : 'no' = refus (pas droit de créer)"
+echo ""
+
+echo "--- Questions C18 ---"
+echo "Q18.1: Expliquez pourquoi 2 tests sont refusés et 1 accord."
+echo "   L'utilisateur authentifié a les droits de base (get pods), mais le ServiceAccount"
+echo "   'auditeur' n'a pas les mêmes privilèges. Le refus sur test 2 et 3 s'explique par"
+echo "   le fait que le compte auditeur n'a pas été attribué les rôles nécessaires pour"
+echo "   lire les pods ou en créer de nouveaux dans le namespace ex-41123299."
+echo "Q18.2: Quel rôle possiblement le ServiceAccount auditeur ?"
+echo "   Le ServiceAccount auditeur possiblement aucun rôle (role: none) ou des rôles"
+echo "   très limités (read-only sur certains resources sélectionnés). Pour avoir 'yes' au"
+echo "   test 1, il faudrait lui attribuer un Role ou ClusterRole avec permission 'get' sur"
+echo "   pods, mais pas 'create'."
+echo "--- FIN C18 ---"

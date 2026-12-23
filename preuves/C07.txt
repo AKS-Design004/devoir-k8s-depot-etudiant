@@ -1,2 +1,22 @@
-NAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
-api    Deployment/api   cpu: 5%/60%   4         6         4          68m
+#!/usr/bin/env bash
+# C07: kubectl get HPA (cible chiffrée) + kubectl top pods
+# Exercice 2 : Autoscaling et monitoring des ressources
+
+echo "=== C07: kubectl get HPA + kubectl top pods ==="
+echo ""
+
+echo "--- HPA (Horizontal Pod Autoscaler) ---"
+kubectl get hpa -n ex-41123299 2>&1
+echo ""
+
+echo "--- Top des pods (ressources actuelles) ---"
+kubectl top pods -n ex-41123299 2>&1
+echo ""
+
+echo "--- Questions C07 ---"
+echo "Q7.1: Quel est le seuil de consommation CPU qui déclenche le scale-out ?"
+echo "   Le seuil est à 60% de la requête CPU. Lorsqu'un pod dépasse 60% d'utilisation CPU,"
+echo "   l'HPA augmente le nombre de replicas."
+echo "Q7.2: Combien de replicas l'HPA peut-il monter au maximum ?"
+echo "   L'HPA est configuré avec max 6 réplicas (min 4, max 6)."
+echo "--- FIN C07 ---"

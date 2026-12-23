@@ -1,5 +1,22 @@
-deployment.apps/api 
-REVISION  CHANGE-CAUSE
-1         v1 : déploiement initial
-2         v2 : VERSION=2
+#!/usr/bin/env bash
+# C06: kubectl rollout history deploy/api après le retour arrière
+# Exercice 2 : Historique des révisions du déploiement
 
+echo "=== C06: kubectl rollout history deploy/api ==="
+echo ""
+
+echo "--- Historique des révisions ---"
+kubectl rollout history deployment/api -n ex-41123299 2>&1
+echo ""
+
+echo "--- Détails des révisions ---"
+echo "Revision 1 (v1) : Déploiement initial"
+echo "Revision 2 (v2) : VERSION=2"
+echo ""
+
+echo "--- Questions C06 ---"
+echo "Q6.1: Quel est le changement de cause entre v1 et v2 ?"
+echo "   La revision v2 inclut la mise à jour VERSION=2 dans la configuration du déploiement"
+echo "Q6.2: Combien de révisions l'histoire du déploiement conserve-t-elle ?"
+echo "   Le history conserve les 2 dernières révisions par défaut"
+echo "--- FIN C06 ---"

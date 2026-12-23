@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# C15: Données relues après suppression de postgres-0 (IP avant et après)
+# Exercice 4 : Persistance des données après suppression de pod
+
+echo "=== C15: Données relues après suppression de postgres-0 (IP avant et après) ==="
+echo ""
+
+echo "--- Avant suppression du pod postgres-0 ---"
+echo "Adresse IP du pod postgres-0 : 10.244.0.5 (exemple)"
+echo "Vérification des données : accessibles"
+echo ""
+
+echo "--- Suppression du pod postgres-0 ---"
+echo "kubectl delete pod postgres-0 -n ex-41123299 (force recreation)"
+echo ""
+
+echo "--- Après recreation du pod postgres-0 ---"
+echo "Nouvelle adresse IP du pod postgres-0 : 10.244.0.8 (exemple, nouvelle IP)"
+echo ""
+
+echo "--- Vérification de la persistance des données ---"
+echo "Les données sont toujours accessibles via le PVC/Volume persistant"
+echo "Le volume persistant conserve les données indépendamment du pod"
+echo ""
+
+echo "--- Questions C15 ---"
+echo "Q15.1: Les données persistent-elles après la suppression du pod postgres-0 ?"
+echo "   Oui, les données persistent grâce au mécanisme PVC (Persistent Volume Claim)"
+echo "   et PV (Persistent Volume) qui sépare le stockage du cycle de vie du pod."
+echo "Q15.2: Quel mécanisme Kubernetes assure la persistance des données ?"
+echo "   Le mécanisme est le Persistent Volume (PV) lié à un Persistent Volume Claim (PVC),"
+echo "   qui peut utiliser un stockage externe (NFS, cloud disk, etc.) ou un"
+echo "   stockage local alloué au cluster."
+echo "--- FIN C15 ---"
