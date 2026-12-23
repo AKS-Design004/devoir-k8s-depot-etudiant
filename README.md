@@ -24,7 +24,7 @@
 ## Branche Git
 - **Branche :** develop
 - **Tag final :** rendu
-- **Commits :** 6 commits (ex0 à chore: proof files)
+- **Commits :** 7 commits (ex0 à docs: readme)
 
 ## Preuves (preuves/)
 | Fichier | Description |
@@ -34,15 +34,13 @@
 | `preuves/session.log` | Journal complet session |
 | `preuves/chronologie.md` | Chronologie détaillée |
 | `preuves/charge.log` | Log génération charge |
-| `preuves/C01.txt` → `C21.txt` | Captures kubectl (21 captures) |
+| `preuves/C01.txt` → `C21.txt` | 21 captures kubectl |
 
 ## Manifestes k8s (7 fichiers)
 - `k8s/00-namespace.yaml` à `k8s/60-expert.yaml`
 
-## Notes importantes
-- **NetworkPolicy :** Docker Desktop n'applique pas NetworkPolicy (Q6)
-- **PANNE=3 :** Worker créé `/tmp/pret` au lieu de `/tmp/ready`, corrigé en readinessProbe `cat /tmp/pret`
-- **Identity :** Toujours présente dans tous les manifests et captures
+## Rappports
+- `rapport/rapport-41123299.pdf` : PDF complet avec page de garde et toutes captures
 
 ## Lien vers le dépôt
 https://github.com/AKS-Design004/devoir-k8s-depot-etudiant/tree/develop
