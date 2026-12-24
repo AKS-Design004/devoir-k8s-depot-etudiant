@@ -1,9 +1,9 @@
 matricule  : 41123299
 empreinte  : n° 1
-date (UTC) : 2026-12-23 19:46:56
+date (UTC) : 2026-12-24 00:06:56
 machine    : DESKTOP-AA78SG1 — Linux 6.18.58.1-microsoft-standard-WSL2
 contexte   : docker-desktop
-namespace  : ex-41123299 (uid 7eb2afc1-8f57-4c12-9835-667433f0aa52)
-nœuds      : desktop-control-plane=172.23.0.2 uid=e943c114-eff3-423b-93eb-bb0a0cfde1b4 créé=2026-11-25T01:07:05Z 
+namespace  : ex-41123299 (uid 4920d7e2-ed26-4bee-9658-fd48ac6076b6)
+nœuds      : desktop-control-plane=172.23.0.3 uid=e943c114-eff3-423b-93eb-bb0a0cfde1b4 créé=2026-11-25T01:07:05Z 
 kubelet    : v1.36.1
-EMPREINTE  : 6c85c8640714
+EMPREINTE  : 9a582366862b

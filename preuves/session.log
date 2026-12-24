@@ -1,124 +1,1245 @@
-========================================
-Kubernetes Devoir - Session Log
-Matricule: 41123299 - Abdou Karime THIAM
-========================================
+Script started on 2026-12-24 00:06:01+00:00 [TERM="xterm-256color" TTY="/dev/pts/15" COLUMNS="100" LINES="28"]
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
 
-Date de debut: 2026-12-23
-
---- Initialisation ---
-$ source scripts/params.sh 41123299
-$ kubectl get nodes
-NAME                STATUS   ROLES           AGE   VERSION
-desktop-control-plane   Ready    control-plane   28d   v1.36.1
-
---- Creation du namespace ---
-$ kubectl apply -f k8s/00-namespace.yaml
-namespace/ex-41123299 created
-
---- Empreinte 1 ---
-$ ./scripts/empreinte.sh 1
+[?2004h]0;hp@DESKTOP-AA78SG1: /mnt/c/Users/HP/Desktop/devoir-k8s-depot-etudiant[01;32mhp@DESKTOP-AA78SG1[00m:[01;34m/mnt/c/Users/HP/Desktop/devoir-k8s-depot-etudiant[00m$ source scripts/params.sh 41123299
+[?2004l==== Paramètres personnels — matricule 41123299 ====
+Namespace .............. ex-41123299
+Réplicas de l'API ...... 4
+Limite mémoire API ..... 160Mi
+NodePort front ......... 30399
+NodePort Adminer ....... 31399
+Base PostgreSQL ........ isi_41123299
+Couleur du front ....... slateblue
+Nœud ................... desktop-control-plane
+Accès aux NodePorts .... http://127.0.0.1:<port>
+[?2004h[00:06:23 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ kubectl get nodes -o wide
+[?2004l[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                    STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+desktop-control-plane   Ready    control-plane   28d   v1.36.1   172.23.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.1
+[?2004h[00:06:33 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo MARK1
+[?2004lMARK1
+[?2004h[00:06:44 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ kubectl apply -f k8s/00-namespace.yaml; ./scripts/empreinte.sh 1; { head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n'; echo; } > /tmp/pgpw && chmod 600 /tmp/pgpw && echo "mot de passe genere dans /tmp/pgpw (hors depot)"
+[?2004l[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hnamespace/ex-41123299 created
 matricule  : 41123299
 empreinte  : n° 1
-date (UTC) : 2026-12-23 19:46:56
+date (UTC) : 2026-12-24 00:06:56
 machine    : DESKTOP-AA78SG1 — Linux 6.18.58.1-microsoft-standard-WSL2
 contexte   : docker-desktop
-namespace  : ex-41123299 (uid 7eb2afc1-8f57-4c12-9835-667433f0aa52)
-EMPREINTE  : 6c85c8640714
+namespace  : ex-41123299 (uid 4920d7e2-ed26-4bee-9658-fd48ac6076b6)
+nœuds      : desktop-control-plane=172.23.0.3 uid=e943c114-eff3-423b-93eb-bb0a0cfde1b4 créé=2026-11-25T01:07:05Z 
+kubelet    : v1.36.1
+EMPREINTE  : 9a582366862b
+mot de passe genere dans /tmp/pgpw (hors depot)
+[?2004h[00:06:56 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ kubectl apply -f k8s/01-quota.yaml; kubectl apply -f k8s/02-config.yaml; bash k8s/02-secret.sh < /tmp/pgpw; kubectl describe resourcequota,limitrange; kubectl get configmap etudiant -o yaml; kubectl get secret db-secret -o yaml; kubectl get secret db-secret -o jsonpath='{.data.POSTGRES_USER}' | base64 -d; echo; kubectl get secret db-secret -o jsonpath='{.data.POSTGRES_DB}' | base64 -d; echo; kubectl get secret db-secret -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 -d | wc -c
+[?2004l[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hresourcequota/quota-etudiant created
+limitrange/limites-etudiant created
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hconfigmap/etudiant created
 
---- Configuration des ressources ---
-$ kubectl apply -f k8s/01-quota.yaml
-ResourceQuota/quota-etudiant created
-LimitRange/limites-etudiant created
+secret/db-secret created
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hName:                   quota-etudiant
+Namespace:              ex-41123299
+Resource                Used  Hard
+--------                ----  ----
+limits.memory           0     3Gi
+persistentvolumeclaims  0     2
+pods                    0     20
+requests.cpu            0     1
+requests.memory         0     1Gi
 
-$ kubectl apply -f k8s/02-config.yaml
-ConfigMap/etudiant created
 
-$ kubectl apply -f k8s/02-secret.sh
-Secret/db-secret created
+Name:       limites-etudiant
+Namespace:  ex-41123299
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   cpu       -    -    20m              -              -
+Container   memory    -    -    32Mi             128Mi          -
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hapiVersion: v1
+data:
+  COULEUR: slateblue
+  MATRICULE: "41123299"
+  NOM_COMPLET: Abdou Karime THIAM
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"COULEUR":"slateblue","MATRICULE":"41123299","NOM_COMPLET":"Abdou K
+[27;100HKarime THIAM"},"kind":"ConfigMap","metadata":{"annotations":{},"labels":{"isi.sn/matricule":"41123299
+[27;100H9"},"name":"etudiant","namespace":"ex-41123299"}}
+  creationTimestamp: "2026-12-24T00:07:08Z"
+  labels:
+    isi.sn/matricule: "41123299"
+  name: etudiant
+  namespace: ex-41123299
+  resourceVersion: "100890"
+  uid: 0413e513-6974-4795-b7d3-36226b67141f
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hapiVersion: v1
+data:
+  POSTGRES_DB: aXNpXzQxMTIzMjk5
+  POSTGRES_PASSWORD: YmMyMDNiNTcwMjc2ZDZhOTIzMDM5ZDI1OWUwYTU3ODI5NWQxZDYzYWZmMjI3Mjk0
+  POSTGRES_USER: aXNp
+kind: Secret
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"POSTGRES_DB":"aXNpXzQxMTIzMjk5","POSTGRES_PASSWORD":"YmMyMDNiNTcwM
+[27;100HMjc2ZDZhOTIzMDM5ZDI1OWUwYTU3ODI5NWQxZDYzYWZmMjI3Mjk0","POSTGRES_USER":"aXNp"},"kind":"Secret","metada
+[27;100Hata":{"annotations":{},"name":"db-secret","namespace":"ex-41123299"}}
+  creationTimestamp: "2026-12-24T00:07:08Z"
+  name: db-secret
+  namespace: ex-41123299
+  resourceVersion: "100892"
+  uid: bab72e27-e693-4d40-983f-b4a31226d1b8
+type: Opaque
+isi
+isi_41123299
+48
+[?2004h[00:07:10 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ kubectl apply -f k8s/10-api.yaml; kubectl apply -f k8s/20-front.yaml; kubectl rollout status deploy/api --timeout=180s; kubectl rollout status deploy/front --timeout=180s; kubectl get deploy,pods -o wide -l app=api; kubectl get pods -o wide
+[?2004l[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api created
+service/api created
+horizontalpodautoscaler.autoscaling/api created
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hconfigmap/front-site created
+deployment.apps/front created
+service/front created
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "api" rollout to finish: 0 of 4 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 4 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 3 of 4 updated replicas are available...
+deployment "api" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment "front" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                    [K[28;121H
+                     SELECTOR
+deployment.apps/api   4/4     4            4           9s    api          registry.k8s.io/e2e-test-i
+[27;100Himages/agnhost:2.40   app=api
 
-$ kubectl get secret db-secret -n ex-41123299 -o yaml
-Name: db-secret
-Namespace: ex-41123299
-Type: Opaque
-Data:
-  POSTGRES_USER: 3 bytes (isi)
-  POSTGRES_PASSWORD: 40 bytes (generated randomly)
-  POSTGRES_DB: 12 bytes (isi_41123299)
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE                    [28;121H
+NOMINATED NODE   READINESS GATES
+pod/api-7dcb4fb5f5-r4mpx   1/1     Running   0          9s    10.244.0.26   desktop-control-plane   
+[27;100H <none>           <none>
+pod/api-7dcb4fb5f5-rln8m   1/1     Running   0          9s    10.244.0.27   desktop-control-plane   
+[27;100H <none>           <none>
+pod/api-7dcb4fb5f5-rrzpt   1/1     Running   0          9s    10.244.0.24   desktop-control-plane   
+[27;100H <none>           <none>
+pod/api-7dcb4fb5f5-s4k6p   1/1     Running   0          9s    10.244.0.25   desktop-control-plane   
+[27;100H <none>           <none>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                    NO
+[27;100HOMINATED NODE   READINESS GATES
+api-7dcb4fb5f5-r4mpx     1/1     Running   0          9s    10.244.0.26   desktop-control-plane   <n
+[27;100Hnone>           <none>
+api-7dcb4fb5f5-rln8m     1/1     Running   0          9s    10.244.0.27   desktop-control-plane   <n
+[27;100Hnone>           <none>
+api-7dcb4fb5f5-rrzpt     1/1     Running   0          9s    10.244.0.24   desktop-control-plane   <n
+[27;100Hnone>           <none>
+api-7dcb4fb5f5-s4k6p     1/1     Running   0          9s    10.244.0.25   desktop-control-plane   <n
+[27;100Hnone>           <none>
+front-798779c4cf-4zphm   1/1     Running   0          8s    10.244.0.29   desktop-control-plane   <n
+[27;100Hnone>           <none>
+front-798779c4cf-6lsxd   1/1     Running   0          8s    10.244.0.28   desktop-control-plane   <n
+[27;100Hnone>           <none>
+[?2004h[00:07:24 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ kubectl set env deploy/api VERSION=2; kubectl annotate deploy/api --overwrite kubernetes.io/change-cause="v2 : VERSION=2"; kubectl rollout status deploy/api --timeout=120s; kubectl get deploy,pods -o wide -l app=api
+[?2004l[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api env updated
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api annotated
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                  READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                   [K[28;120H
+                      SELECTOR
+deployment.apps/api   4/4     4            4           109s   api          registry.k8s.io/e2e-test-
+[27;100H-images/agnhost:2.40   app=api
 
---- Exercice 2: API et Front ---
-$ kubectl apply -f k8s/10-api.yaml
+NAME                       READY   STATUS        RESTARTS   AGE    IP            NODE               [28;116H
+     NOMINATED NODE   READINESS GATES
+pod/api-7d4bb59d9d-2s5xz   1/1     Running       0          7s     10.244.0.33   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7d4bb59d9d-hmhlk   1/1     Running       0          14s    10.244.0.31   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7d4bb59d9d-nk6gv   1/1     Running       0          11s    10.244.0.32   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7d4bb59d9d-rp9vt   1/1     Running       0          21s    10.244.0.30   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7dcb4fb5f5-rrzpt   1/1     Terminating   0          109s   10.244.0.24   desktop-control-pla
+[27;100Hane   <none>           <none>
+[?2004h[00:09:04 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ kubectl set image deploy/api api=registry.k8s.io/e2e-test-images/agnhost:2.40-isi; sleep 5; kubectl get pods -l app=api -o wide; kubectl rollout status deploy/api --timeout=60s; kubectl get pods -l app=api -o wide; kubectl get deploy api [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ki
+[?2004l[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api image updated
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                   READY   STATUS         RESTARTS   AGE   IP            NODE                   [K[28;120H
+ NOMINATED NODE   READINESS GATES
+api-6d8f99cd76-c7ns7   0/1     ErrImagePull   0          5s    10.244.0.34   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-2s5xz   1/1     Running        0          18s   10.244.0.33   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-hmhlk   1/1     Running        0          25s   10.244.0.31   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-nk6gv   1/1     Running        0          22s   10.244.0.32   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-rp9vt   1/1     Running        0          32s   10.244.0.30   desktop-control-plane  
+[27;100H  <none>           <none>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+error: timed out waiting for the condition
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                   READY   STATUS         RESTARTS   AGE   IP            NODE                   [K[28;120H
+ NOMINATED NODE   READINESS GATES
+api-6d8f99cd76-c7ns7   0/1     ErrImagePull   0          66s   10.244.0.34   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-2s5xz   1/1     Running        0          79s   10.244.0.33   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-hmhlk   1/1     Running        0          86s   10.244.0.31   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-nk6gv   1/1     Running        0          83s   10.244.0.32   desktop-control-plane  
+[27;100H  <none>           <none>
+api-7d4bb59d9d-rp9vt   1/1     Running        0          93s   10.244.0.30   desktop-control-plane  
+[27;100H  <none>           <none>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME   READY   UP-TO-DATE   AVAILABLE   AGE
+api    4/4     1            4           3m1s
+[?2004h[00:10:16 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ kubectl rollout undo deploy/api; kubectl rollout status deploy/api --timeout=120s; kubectl rollout history deploy/api; kubectl get pods -l app=api -o jsonpath='{.items[*].status.qosClass}'; echo; kubectl get hpa; kubectl top pods
+[?2004l[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWarning: resource deployments/api was previously managed with 'kubectl apply'. Rolling back will not
+[27;100Ht update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected 
+[27;100H behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous con
+[27;100Hnfiguration file instead.
+deployment.apps/api rolled back
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment "api" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api 
+REVISION  CHANGE-CAUSE
+1         v1 : déploiement initial
+3         v2 : VERSION=2
+4         v2 : VERSION=2
+
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hBurstable Burstable Burstable Burstable
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 2%/60%   4         6         4          3m21s
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                     CPU(cores)   MEMORY(bytes)   
+api-7d4bb59d9d-2s5xz     1m           6Mi[13C
+api-7d4bb59d9d-hmhlk     1m           5Mi[13C
+api-7d4bb59d9d-nk6gv     1m           5Mi[13C
+api-7d4bb59d9d-rp9vt     1m           5Mi[13C
+front-798779c4cf-4zphm   1m           8Mi[13C
+front-798779c4cf-6lsxd   1m           10Mi[12C
+[?2004h[00:10:37 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== AVANT apply / restart ==="; curl.exe -s http://127.0.0.1:30399/ | grep -Ei 'Version|Servi|Matricule'; kubectl apply -f k8s/20-front.yaml; sleep 3; echo "=== APRES apply du ConfigMap (sans restart) ==="; curl.exe -s http://127.0.0.1:30399/ | grep -Ei 'Version'; kubectl get pods -l app=front -o wide; kubectl rollout restart deploy/front; kubectl rollout status deploy/front --timeout=120s; echo "=== APRES rollout restart ==="; curl.exe -s http://127.0.0.1:30399/ | grep -Ei 'Version|Servi'; kubectl get pods -l app=front -o wide
+[?2004l=== AVANT apply / restart ===
+<p>[01;31m[KMatricule[m[K 41123299 — Abdou Karime THIAM</p>
+<p>[01;31m[KServi[m[K par le Pod : <b>front-798779c4cf-4zphm</b></p>
+<p>[01;31m[KVersion[m[K 1</p>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hconfigmap/front-site configured
+deployment.apps/front unchanged
+service/front unchanged
+=== APRES apply du ConfigMap (sans restart) ===
+<p>[01;31m[KVersion[m[K 1</p>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                     READY   STATUS    RESTARTS   AGE     IP            NODE                    [K[28;121H
+NOMINATED NODE   READINESS GATES
+front-798779c4cf-4zphm   1/1     Running   0          4m34s   10.244.0.29   desktop-control-plane   
+[27;100H <none>           <none>
+front-798779c4cf-6lsxd   1/1     Running   0          4m34s   10.244.0.28   desktop-control-plane   
+[27;100H <none>           <none>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/front restarted
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+deployment "front" successfully rolled out
+=== APRES rollout restart ===
+<p>[01;31m[KServi[m[K par le Pod : <b>front-798779c4cf-4zphm</b></p>
+<p>[01;31m[KVersion[m[K 1</p>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                     READY   STATUS        RESTARTS   AGE     IP            NODE                [K[28;117H
+    NOMINATED NODE   READINESS GATES
+front-798779c4cf-4zphm   1/1     Terminating   0          4m48s   10.244.0.29   desktop-control-plan
+[27;100Hne   <none>           <none>
+front-9ccd67fc8-nbkjd    1/1     Running       0          7s      10.244.0.36   desktop-control-plan
+[27;100Hne   <none>           <none>
+front-9ccd67fc8-qb2pn    1/1     Running       0          13s     10.244.0.35   desktop-control-plan
+[27;100Hne   <none>           <none>
+[?2004h[00:12:05 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== APRES rollout restart (pods neufs) ==="; kubectl get pods -l app=front -o wide; curl.exe -s http://127.0.0.1:30399/ | grep -Ei 'Version|Servi|Matricule'; echo "=== C09 boucle curl /api/hostname ==="; for i in $(seq 1 8); do curl.exe -s http://127.0.0.1:30399/api/hostname; echo; done; kubectl get pods -l app=api; echo "=== C10 EndpointSlices + nslookup ==="; kubectl get endpointslices -o wide -l kubernetes.io/service-name=api; kubectl run dns --rm -i --restart=Never --image=public.ecr.aws/docker/library/busybox:1.36 -- nslookup api.ex-41123299.svc.cluster.local
+[?2004l=== APRES rollout restart (pods neufs) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                    READY   STATUS    RESTARTS   AGE   IP            NODE                    NOM
+[27;100HMINATED NODE   READINESS GATES
+front-9ccd67fc8-nbkjd   1/1     Running   0          26s   10.244.0.36   desktop-control-plane   <no
+[27;100Hone>           <none>
+front-9ccd67fc8-qb2pn   1/1     Running   0          32s   10.244.0.35   desktop-control-plane   <no
+[27;100Hone>           <none>
+=== C09 boucle curl /api/hostname ===
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                   READY   STATUS    RESTARTS   AGE
+api-7d4bb59d9d-2s5xz   1/1     Running   0          3m28s
+api-7d4bb59d9d-hmhlk   1/1     Running   0          3m35s
+api-7d4bb59d9d-nk6gv   1/1     Running   0          3m32s
+api-7d4bb59d9d-rp9vt   1/1     Running   0          3m42s
+=== C10 EndpointSlices + nslookup ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME        ADDRESSTYPE   PORTS   ENDPOINTS                                         AGE
+api-2q5pc   IPv4          8080    10.244.0.30,10.244.0.31,10.244.0.32 + 1 more...   5m10s
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hServer:[9C10.96.0.10
+Address:        10.96.0.10:53
+
+
+Name:   api.ex-41123299.svc.cluster.local
+Address: 10.96.169.63
+
+All commands and output from this session will be recorded in container logs, including credentials 
+[27;100H and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+warning: couldn't attach to pod/dns, falling back to streaming logs: unable to upgrade connection: c
+[27;100Hcontainer dns not found in pod dns_ex-41123299
+Server:         10.96.0.10
+Address:        10.96.0.10:53
+
+
+Name:   api.ex-41123299.svc.cluster.local
+Address: 10.96.169.63
+
+pod "dns" deleted from ex-41123299 namespace
+[?2004h[00:12:27 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== APRES rollout restart : page servie par les nouveaux pods ==="; curl -s http://127.0.0.1:30399/ | grep -Ei 'Version|Servi|Matricule'; echo "=== C09 boucle curl /api/hostname (8 appels) ==="; for i in $(seq 1 8); do curl -s http://127.0.0.1:30399/api/hostname; echo; done; kubectl get pods -l app=api
+[?2004l=== APRES rollout restart : page servie par les nouveaux pods ===
+=== C09 boucle curl /api/hostname (8 appels) ===
+
+
+
+
+
+
+
+
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                   READY   STATUS    RESTARTS   AGE
+api-7d4bb59d9d-2s5xz   1/1     Running   0          4m9s
+api-7d4bb59d9d-hmhlk   1/1     Running   0          4m16s
+api-7d4bb59d9d-nk6gv   1/1     Running   0          4m13s
+api-7d4bb59d9d-rp9vt   1/1     Running   0          4m23s
+[?2004h[00:13:06 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== APRES rollout restart : page servie par les nouveaux pods ==="; curl.exe -s -o preuves/.page.html http://127.0.0.1:30399/; grep -Ei 'Version|Servi|Matricule' preuves/.page.html; rm -f preuves/.page.html; echo "=== C09 boucle curl /api/hostname (8 appels) ==="; for i in $(seq 1 8); do curl.exe -s http://127.0.0.1:30399/api/hostname; echo; done
+[?2004l=== APRES rollout restart : page servie par les nouveaux pods ===
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h<p>[01;31m[KMatricule[m[K 41123299 — Abdou Karime THIAM</p>
+<p>[01;31m[KServi[m[K par le Pod : <b>front-9ccd67fc8-qb2pn</b></p>
+<p>[01;31m[KVersion[m[K 2</p>
+=== C09 boucle curl /api/hostname (8 appels) ===
+[6n[mapi-7d4bb59d9d-hmhlk]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hapi-7d4bb59d9d-2s5xz
+[6n[mapi-7d4bb59d9d-nk6gv]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hapi-7d4bb59d9d-2s5xz
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hapi-7d4bb59d9d-rp9vt
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hapi-7d4bb59d9d-2s5xz
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hapi-7d4bb59d9d-nk6gv
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hapi-7d4bb59d9d-2s5xz
+[?2004h[00:13:38 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C02 : kubectl describe resourcequota,limitrange ==="; sleep 1; kubectl describe resourcequota,limitrange; echo "=== RECONSTRUCTION : suppression du namespace ==="; kubectl delete ns ex-41123299 --wait; kubectl get ns; echo "=== RECONSTRUCTION : reapplication de k8s/ ==="; kubectl apply -f k8s/00-namespace.yaml; bash k8s/02-secret.sh < /tmp/pgpw; kubectl apply -f k8s/; ./scripts/empreinte.sh 2; sleep 25; kubectl get all -o wide; kubectl rollout status deploy/api --timeout=120s; kubectl rollout status deploy/front --timeout=120s; kubectl rollout status deploy/adminer --timeout=120s; kubectl rollout status deploy/worker --timeout=120s; kubectl get pods -o wide
+[?2004l=== C02 : kubectl describe resourcequota,limitrange ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hName:                   quota-etudiant
+Namespace:              ex-41123299
+Resource                Used   Hard
+--------                ----   ----
+limits.memory           896Mi  3Gi
+persistentvolumeclaims  0      2
+pods                    6      20
+requests.cpu            240m   1
+requests.memory         192Mi  1Gi
+
+
+Name:       limites-etudiant
+Namespace:  ex-41123299
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   memory    -    -    32Mi             128Mi          -
+Container   cpu       -    -    20m              -              -
+=== RECONSTRUCTION : suppression du namespace ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hnamespace "ex-41123299" deleted
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                 STATUS   AGE
+default              Active   28d
+kube-node-lease      Active   28d
+kube-public          Active   28d
+kube-system          Active   28d
+local-path-storage   Active   28d
+=== RECONSTRUCTION : reapplication de k8s/ ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hnamespace/ex-41123299 created
+
+secret/db-secret created
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hnamespace/ex-41123299 unchanged
+resourcequota/quota-etudiant created
+limitrange/limites-etudiant created
+configmap/etudiant created
 deployment.apps/api created
 service/api created
 horizontalpodautoscaler.autoscaling/api created
-
-$ kubectl apply -f k8s/20-front.yaml
 configmap/front-site created
 deployment.apps/front created
 service/front created
-
---- Exercice 3: PostgreSQL et Adminer ---
-$ kubectl apply -f k8s/30-postgres.yaml
 service/postgres created
 statefulset.apps/postgres created
 deployment.apps/adminer created
 service/adminer created
-
---- Exercice 4: RBAC et NetworkPolicy ---
-$ kubectl apply -f k8s/40-rbac.yaml
-Role/auditeur created
-RoleBinding/auditeur created
-
-$ kubectl apply -f k8s/41-netpol.yaml
-NetworkPolicy/default-deny-ingress created
-NetworkPolicy/allow-front-adminer-nodeport created
-NetworkPolicy/allow-api-from-front created
-NetworkPolicy/allow-postgres-from-adminer created
-
---- Exercice 5: Worker en panne ---
-$ kubectl apply -f k8s/50-worker.yaml
+serviceaccount/auditeur created
+role.rbac.authorization.k8s.io/auditeur created
+rolebinding.rbac.authorization.k8s.io/auditeur created
+networkpolicy.networking.k8s.io/default-deny-ingress created
+networkpolicy.networking.k8s.io/allow-front-adminer-nodeport created
+networkpolicy.networking.k8s.io/allow-api-from-front created
+networkpolicy.networking.k8s.io/allow-postgres-from-adminer created
 deployment.apps/worker created
---- Diagnosis panne PANNE=3 ---
-Symptome : Pod worker pas en READY
-Description : Le conteneur crée /tmp/pret au lieu de /tmp/ready
-Logs : Healthy, mais readinessProbe exec ["cat","/tmp/pret"] echoue
---- Correction ---
-Modification de k8s/50-worker.yaml : readinessProbe exec ["cat","/tmp/pret"]
-$ kubectl apply -f k8s/50-worker.yaml
-Worker maintenant READY
+poddisruptionbudget.policy/api-pdb created
+poddisruptionbudget.policy/front-pdb created
+matricule  : 41123299
+empreinte  : n° 2
+date (UTC) : 2026-12-24 00:14:28
+machine    : DESKTOP-AA78SG1 — Linux 6.18.58.1-microsoft-standard-WSL2
+contexte   : docker-desktop
+namespace  : ex-41123299 (uid c72a782c-5362-4fb5-bd67-e85d3192adc5)
+nœuds      : desktop-control-plane=172.23.0.3 uid=e943c114-eff3-423b-93eb-bb0a0cfde1b4 créé=2026-11-25T01:07:05Z 
+kubelet    : v1.36.1
+EMPREINTE  : fcef9c8ce6f1
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS    RESTARTS   AGE   IP            NODE                 [K[28;118H
+   NOMINATED NODE   READINESS GATES
+pod/adminer-6cd689448-gsl2l   1/1     Running   0          30s   10.244.0.44   desktop-control-plane
+[27;100He   <none>           <none>
+pod/api-7dcb4fb5f5-lqs97      1/1     Running   0          31s   10.244.0.39   desktop-control-plane
+[27;100He   <none>           <none>
+pod/api-7dcb4fb5f5-mx8b9      1/1     Running   0          31s   10.244.0.41   desktop-control-plane
+[27;100He   <none>           <none>
+pod/api-7dcb4fb5f5-qclc2      1/1     Running   0          31s   10.244.0.38   desktop-control-plane
+[27;100He   <none>           <none>
+pod/api-7dcb4fb5f5-xc684      1/1     Running   0          31s   10.244.0.40   desktop-control-plane
+[27;100He   <none>           <none>
+pod/front-798779c4cf-qfm7h    1/1     Running   0          31s   10.244.0.42   desktop-control-plane
+[27;100He   <none>           <none>
+pod/front-798779c4cf-ws7g8    1/1     Running   0          31s   10.244.0.43   desktop-control-plane
+[27;100He   <none>           <none>
+pod/postgres-0                1/1     Running   0          30s   10.244.0.47   desktop-control-plane
+[27;100He   <none>           <none>
+pod/worker-868c5b5f9d-46wk5   1/1     Running   0          29s   10.244.0.46   desktop-control-plane
+[27;100He   <none>           <none>
 
---- Exercice 6: RBAC et NetworkPolicy ---
-$ kubectl apply -f k8s/40-rbac.yaml (rbac continued)
-$ kubectl apply -f k8s/41-netpol.yaml (netpol continued)
---- Verification NetworkPolicy ---
-Docker Desktop n'applique pas NetworkPolicy (expliquee par le provider)
---- Verification acces ---
-$ kubectl auth can-i get pods --as=ServiceAccount:auditeur
-Erreur: RBAC deny (attendu)
-$ kubectl auth can-i get pods
-Autorise (avec RoleBinding)
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/adminer    NodePort    10.96.82.2     <none>        8080:31399/TCP   30s   app=adminer
+service/api        ClusterIP   10.96.80.111   <none>        8080/TCP         31s   app=api[?25l
+service/front      NodePort    10.96.92.169   <none>        80:30399/TCP     31s   app=front        [28;93H[?25h[?25l
+service/postgres   ClusterIP   None           <none>        5432/TCP         31s   app=postgres     [28;96H[?25h
 
---- Exercice 7: Zéro coupure ---
---- Preparation maintenance ---
-Cration PDB api-pdb (minAvailable: 3) et front-pdb (minAvailable: 1)
---- Mise a jour API VERSION=3 ---
-$ kubectl set env deploy/api VERSION=3
-$ kubectl annotate deploy/api --overwrite kubernetes.io/change-cause="v3 : VERSION=3"
-$ kubectl rollout status deploy/api --timeout=180s
---- Maintenance node ---
-$ kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s
-$ kubectl uncordon desktop-control-plane
---- Chronologie ---
-Heures de maintenance consignees dans preuves/chronologie.md
---- Generation de charge ---
-Lancement generateur de charge vers preuves/charge.log
-Mise a jour api VERSION=3 puis rollout restart deploy/front
---- Verification finale ---
-awk '{print $NF}' preuves/charge.log | sort | uniq -c
---- Rapports et preuves ---
-Captures C01-C21 realisees
-Rapport PDF rapport/rapport-41123299.pdf genere
-Empreinte 1: 6c85c8640714
-Empreinte 2: bea6d6499539
-Tag rendu pose
-=== Fin de la session ===
-Date de fin: 2026-12-23
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                [28;117H
+                            SELECTOR
+deployment.apps/adminer   1/1     1            1           30s   adminer      public.ecr.aws/docker/
+[27;100H/library/adminer:4.8.1       app=adminer
+deployment.apps/api       4/4     4            4           31s   api          registry.k8s.io/e2e-te
+[27;100Hest-images/agnhost:2.40      app=api
+deployment.apps/front     2/2     2            2           31s   front        public.ecr.aws/docker/
+[27;100H/library/nginx:1.27-alpine   app=front
+deployment.apps/worker    1/1     1            1           29s   worker       public.ecr.aws/docker/
+[27;100H/library/busybox:1.36        app=worker
+
+NAME                                DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES           [28;112H
+                                 SELECTOR
+replicaset.apps/adminer-6cd689448   1         1         1       30s   adminer      public.ecr.aws/do
+[27;100Hocker/library/adminer:4.8.1       app=adminer,pod-template-hash=6cd689448
+replicaset.apps/api-7dcb4fb5f5      4         4         4       31s   api          registry.k8s.io/e
+[27;100He2e-test-images/agnhost:2.40      app=api,pod-template-hash=7dcb4fb5f5
+replicaset.apps/front-798779c4cf    2         2         2       31s   front        public.ecr.aws/do
+[27;100Hocker/library/nginx:1.27-alpine   app=front,pod-template-hash=798779c4cf
+replicaset.apps/worker-868c5b5f9d   1         1         1       29s   worker       public.ecr.aws/do
+[27;100Hocker/library/busybox:1.36        app=worker,pod-template-hash=868c5b5f9d
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/postgres   1/1     30s   postgres     public.ecr.aws/docker/library/postgres:16-alp
+[27;100Hpine
+
+NAME[24C              REFERENCE        TARGETS              MINPODS   MAXPODS   
+[27;100H REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: <unknown>/60%   4         6         [28;110H
+4          31s
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment "api" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment "front" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment "adminer" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment "worker" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                      READY   STATUS    RESTARTS   AGE   IP            NODE                    N
+[27;100HNOMINATED NODE   READINESS GATES
+adminer-6cd689448-gsl2l   1/1     Running   0          31s   10.244.0.44   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-lqs97      1/1     Running   0          32s   10.244.0.39   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-mx8b9      1/1     Running   0          32s   10.244.0.41   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-qclc2      1/1     Running   0          32s   10.244.0.38   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-xc684      1/1     Running   0          32s   10.244.0.40   desktop-control-plane   <
+[27;100H<none>           <none>
+front-798779c4cf-qfm7h    1/1     Running   0          32s   10.244.0.42   desktop-control-plane   <
+[27;100H<none>           <none>
+front-798779c4cf-ws7g8    1/1     Running   0          32s   10.244.0.43   desktop-control-plane   <
+[27;100H<none>           <none>
+postgres-0                1/1     Running   0          31s   10.244.0.47   desktop-control-plane   <
+[27;100H<none>           <none>
+worker-868c5b5f9d-46wk5   1/1     Running   0          30s   10.244.0.46   desktop-control-plane   <
+[27;100H<none>           <none>
+[?2004h[00:14:56 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C13 : sts, pvc, pv et pods ==="; kubectl get sts,pvc,pv; kubectl get pods -o wide; echo "=== C14 : Adminer accessible sur le NodePort 31399 ==="; curl.exe -s -o preuves/.adm.html -w "HTTP Adminer: %{http_code}\n" http://127.0.0.1:31399/; grep -Eio 'Adminer|PostgreSQL' preuves/.adm.html | sort -u | head; echo "=== Ex4 : creation de la table notes et de la ligne ==="; kubectl exec postgres-0 -- psql -U isi -d isi_41123299 -c "CREATE TABLE notes(id serial, auteur text, cree timestamptz DEFAULT now());"; kubectl exec postgres-0 -- psql -U isi -d isi_41123299 -c "INSERT INTO notes(auteur) VALUES ('Abdou Karime THIAM');"; kubectl exec postgres-0 -- psql -U isi -d isi_41123299 -c "SELECT * FROM notes;"
+[?2004l=== C13 : sts, pvc, pv et pods ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                        READY   AGE
+statefulset.apps/postgres   1/1     55s
+
+NAME                                    STATUS   VOLUME                                     CAPACITY
+[27;100HY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-postgres-0   Bound    pvc-463a02f6-b47d-45bb-bb1f-d3de45e73911   1Gi     
+[27;100H    RWO            standard       <unset>                 55s
+
+NAME                                                        CAPACITY   ACCESS MODES   RECLAIM POLICY[?25l
+[27;100HY   STATUS   CLAIM                         STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE       [28;94H[?25h
+persistentvolume/pvc-463a02f6-b47d-45bb-bb1f-d3de45e73911   1Gi        RWO[12CDelete        [?25l
+[27;100H    Bound    ex-41123299/data-postgres-0   standard       <unset>                          50s       [28;94H[?25h
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                      READY   STATUS    RESTARTS   AGE   IP            NODE                    N
+[27;100HNOMINATED NODE   READINESS GATES
+adminer-6cd689448-gsl2l   1/1     Running   0          56s   10.244.0.44   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-lqs97      1/1     Running   0          57s   10.244.0.39   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-mx8b9      1/1     Running   0          57s   10.244.0.41   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-qclc2      1/1     Running   0          57s   10.244.0.38   desktop-control-plane   <
+[27;100H<none>           <none>
+api-7dcb4fb5f5-xc684      1/1     Running   0          57s   10.244.0.40   desktop-control-plane   <
+[27;100H<none>           <none>
+front-798779c4cf-qfm7h    1/1     Running   0          57s   10.244.0.42   desktop-control-plane   <
+[27;100H<none>           <none>
+front-798779c4cf-ws7g8    1/1     Running   0          57s   10.244.0.43   desktop-control-plane   <
+[27;100H<none>           <none>
+postgres-0                1/1     Running   0          56s   10.244.0.47   desktop-control-plane   <
+[27;100H<none>           <none>
+worker-868c5b5f9d-46wk5   1/1     Running   0          55s   10.244.0.46   desktop-control-plane   <
+[27;100H<none>           <none>
+=== C14 : Adminer accessible sur le NodePort 31399 ===
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hHTTP Adminer: 200
+Adminer
+PostgreSQL
+adminer
+=== Ex4 : creation de la table notes et de la ligne ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hCREATE TABLE
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hINSERT 0 1
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25h id |       auteur       |             cree[14X[14C
+----+--------------------+-------------------------------
+  1 | Abdou Karime THIAM | 2026-12-24 00:15:24.284529+00
+(1 row)
+
+[?2004h[00:15:24 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C14 Adminer : connexion et table notes ==="; curl.exe -s -c preuves/.adm.cookies -b preuves/.adm.cookies -L -o preuves/.adm.html --data-urlencode "auth[driver]=pgsql" --data-urlencode "auth[server]=postgres" --data-urlencode "auth[username]=isi" --data-urlencode "auth[password]=$(cat /tmp/pgpw)" --data-urlencode "auth[db]=isi_41123299" "http://127.0.0.1:31399/"; grep -Eio 'notes|isi_41123299|Select data|Adminer' preuves/.adm.html | sort | uniq -c | head; echo "=== C15 : IP AVANT suppression de postgres-0 ==="; kubectl get pod postgres-0 -o wide; kubectl delete pod postgres-0; kubectl wait --for=condition=Ready pod/postgres-0 --timeout=120s; echo "=== C15 : IP APRES recreation de postgres-0 ==="; kubectl get pod postgres-0 -o wide; echo "=== C15 : donnees relues apres suppression ==="; kubectl exec postgres-0 -- psql -U isi -d isi_41123299 -c "SELECT * FROM notes;"; kubectl get pvc
+[?2004l=== C14 Adminer : connexion et table notes ===
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h      2 Adminer
+      2 Select data
+      2 adminer
+     26 isi_41123299
+     24 notes
+=== C15 : IP AVANT suppression de postgres-0 ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME         READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE
+[27;100HE   READINESS GATES
+postgres-0   1/1     Running   0          72s   10.244.0.47   desktop-control-plane   <none>        
+[27;100H    <none>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hpod "postgres-0" deleted from ex-41123299 namespace
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hI1224 00:15:44.647074   18804 reflector.go:664] "Warning: watch ended with error" reflector="k8s.io/
+[27;100H/client-go/tools/watch/informerwatcher.go:162" type="*unstructured.Unstructured" err="an error on the
+[27;100He server (\"unable to decode an event from the watch stream: context canceled\") has prevented the re
+[27;100Hequest from succeeding"
+pod/postgres-0 condition met
+=== C15 : IP APRES recreation de postgres-0 ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME         READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE
+[27;100HE   READINESS GATES
+postgres-0   1/1     Running   0          7s    10.244.0.48   desktop-control-plane   <none>        
+[27;100H    <none>
+=== C15 : donnees relues apres suppression ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25h id |       auteur       |             cree[14X[14C
+----+--------------------+-------------------------------
+  1 | Abdou Karime THIAM | 2026-12-24 00:15:24.284529+00
+(1 row)
+
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STOR
+[27;100HRAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-postgres-0   Bound    pvc-463a02f6-b47d-45bb-bb1f-d3de45e73911   1Gi        RWO            stan
+[27;100Hndard       <unset>                 80s
+[?2004h[00:15:45 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C16 : Ex5 panne PANNE=3 (./scripts/panne.sh) ==="; ./scripts/panne.sh; sleep 12; kubectl get deploy,pods -l app=worker -o wide; echo "=== C16 : describe / Events ==="; kubectl describe pod -l app=worker | tail -30; echo "=== C16 : logs du worker en panne ==="; kubectl logs -l app=worker --tail=6; kubectl get deploy worker -o yaml > /tmp/worker-panne.yaml
+[?2004l=== C16 : Ex5 panne PANNE=3 (./scripts/panne.sh) ===
+deployment.apps/worker configured
+Composant « worker » déployé dans ex-41123299 à 00:16:11. À vous de jouer.
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                     READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                [K[28;117H
+                       SELECTOR
+deployment.apps/worker   1/1     1            1           117s   worker       public.ecr.aws/docker/
+[27;100H/library/busybox:1.36   app=worker
+
+NAME                          READY   STATUS    RESTARTS   AGE    IP            NODE                [28;117H
+    NOMINATED NODE   READINESS GATES
+pod/worker-868c5b5f9d-46wk5   1/1     Running   0          117s   10.244.0.46   desktop-control-plan
+[27;100Hne   <none>           <none>
+pod/worker-f4d5f478d-hq6pv    0/1     Running   0          12s    10.244.0.49   desktop-control-plan
+[27;100Hne   <none>           <none>
+=== C16 : describe / Events ===
+      Started:      Thu, 24 Dec 2026 00:16:12 +0000
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      memory:  32Mi
+    Requests:
+      cpu:        10m
+      memory:     16Mi
+    Readiness:    exec [cat /tmp/ready] delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-lzj6q (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-lzj6q:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+=== C16 : logs du worker en panne ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25htraitement 00:15:55
+traitement 00:16:01
+traitement 00:16:06
+traitement 00:16:11
+traitement 00:16:16
+traitement 00:16:21
+traitement 00:16:12
+traitement 00:16:17
+traitement 00:16:22
+[?2004h[00:16:24 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C16 : Events du pod worker en panne ==="; kubectl describe pod worker-f4d5f478d-hq6pv | grep -A8 'Events:'; echo "=== C17 : correction et application de k8s/50-worker.yaml ==="; kubectl apply -f k8s/50-worker.yaml; kubectl rollout status deploy/worker --timeout=120s; sleep 3; kubectl get deploy,pods -l app=worker -o wide; echo "=== C17 : logs du worker 1/1 READY ==="; kubectl logs -l app=worker --tail=6
+[?2004l=== C16 : Events du pod worker en panne ===
+[01;31m[KEvents:[m[K
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  24s               default-scheduler  Successfully assigned ex-41123299/worker-f4d5f478d-hq6pv to desktop-control-plane
+  Normal   Pulled     23s               kubelet            spec.containers{worker}: Container image "public.ecr.aws/docker/library/busybox:1.36" already present on machine and can be accessed by the pod
+  Normal   Created    23s               kubelet            spec.containers{worker}: Container created
+  Normal   Started    23s               kubelet            spec.containers{worker}: Container started
+  Warning  Unhealthy  2s (x6 over 23s)  kubelet            spec.containers{worker}: Readiness probe failed: cat: can't open '/tmp/ready': No such file or directory
+=== C17 : correction et application de k8s/50-worker.yaml ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/worker configured
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment "worker" successfully rolled out
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                     READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES               [K[28;116H
+                        SELECTOR
+deployment.apps/worker   1/1     1            1           2m14s   worker       public.ecr.aws/docker
+[27;100Hr/library/busybox:1.36   app=worker
+
+NAME                          READY   STATUS        RESTARTS   AGE     IP            NODE           [28;112H
+         NOMINATED NODE   READINESS GATES
+pod/worker-868c5b5f9d-46wk5   1/1     Running       0          2m14s   10.244.0.46   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/worker-f4d5f478d-hq6pv    0/1     Terminating   0          29s     10.244.0.49   desktop-control
+[27;100Hl-plane   <none>           <none>
+=== C17 : logs du worker 1/1 READY ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25htraitement 00:16:11
+traitement 00:16:16
+traitement 00:16:21
+traitement 00:16:26
+traitement 00:16:32
+traitement 00:16:37
+traitement 00:16:12
+traitement 00:16:17
+traitement 00:16:22
+traitement 00:16:27
+traitement 00:16:33
+traitement 00:16:38
+[?2004h[00:16:40 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ SA=system:serviceaccount:ex-41123299:auditeur; echo "=== C18 : RBAC auth can-i ==="; kubectl auth can-i list pods --as=$SA; kubectl auth can-i delete pods --as=$SA; kubectl auth can-i get secrets --as=$SA; echo "=== C19 : acces api depuis un Pod de test (attendu: BLOQUE sur Rancher/k3s) ==="; kubectl run test --rm -i --restart=Never --image=public.ecr.aws/docker/library/busybox:1.36 -- wget -qO- -T 3 http://api:8080/hostname; echo; echo "=== C19 : acces api depuis le front (attendu: AUTORISE) ==="; kubectl exec deploy/front -- wget -qO- -T 3 http://api:8080/hostname; echo; echo "=== Le site reste accessible ==="; curl.exe -s -o preuves/.sante.txt -w "HTTP /sante: %{http_code}\n" http://127.0.0.1:30399/sante; cat preuves/.sante.txt
+[?2004l=== C18 : RBAC auth can-i ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hyes
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hno
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hno
+=== C19 : acces api depuis un Pod de test (attendu: BLOQUE sur Rancher/k3s) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hAll commands and output from this session will be recorded in container logs, including credentials 
+[27;100H and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+wget: download timed out
+pod "test" deleted from ex-41123299 namespace
+pod ex-41123299/test terminated (Error)
+
+=== C19 : acces api depuis le front (attendu: AUTORISE) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hapi-7dcb4fb5f5-xc684
+=== Le site reste accessible ===
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25hHTTP /sante: 200
+ok
+[?2004h[00:17:34 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C20 : pods et PDB AVANT maintenance ($(date -u +%T) UTC) ==="; kubectl get pods,pdb -o wide; echo "=== Ex7 : mise a jour api VERSION=3 ==="; kubectl set env deploy/api VERSION=3; kubectl annotate deploy/api --overwrite kubernetes.io/change-cause="v3 : VERSION=3"; kubectl rollout status deploy/api --timeout=180s; echo "=== Ex7 : redemarrage front ==="; kubectl rollout restart deploy/front; kubectl rollout status deploy/front --timeout=180s; echo "=== C20 : pods et PDB apres mises a jour ($(date -u +%T) UTC) ==="; kubectl get pods,pdb -o wide
+[?2004l=== C20 : pods et PDB AVANT maintenance (00:19:12 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS    RESTARTS   AGE     IP            NODE               [K[28;116H
+     NOMINATED NODE   READINESS GATES
+pod/adminer-6cd689448-gsl2l   1/1     Running   0          4m48s   10.244.0.44   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7dcb4fb5f5-lqs97      1/1     Running   0          4m49s   10.244.0.39   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7dcb4fb5f5-mx8b9      1/1     Running   0          4m49s   10.244.0.41   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7dcb4fb5f5-qclc2      1/1     Running   0          4m49s   10.244.0.38   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-7dcb4fb5f5-xc684      1/1     Running   0          4m49s   10.244.0.40   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/front-798779c4cf-qfm7h    1/1     Running   0          4m49s   10.244.0.42   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/front-798779c4cf-ws7g8    1/1     Running   0          4m49s   10.244.0.43   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/postgres-0                1/1     Running   0          3m35s   10.244.0.48   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/worker-868c5b5f9d-46wk5   1/1     Running   0          4m47s   10.244.0.46   desktop-control-pla
+[27;100Hane   <none>           <none>
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h
+poddisruptionbudget.policy/api-pdb     3               N/A               1                     4m47s[28;100H
+poddisruptionbudget.policy/front-pdb   1               N/A               1                     4m47s[28;100H
+=== Ex7 : mise a jour api VERSION=3 ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api env updated
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api annotated
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+=== Ex7 : redemarrage front ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/front restarted
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+deployment "front" successfully rolled out
+=== C20 : pods et PDB apres mises a jour (00:19:56 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS        RESTARTS   AGE     IP            NODE           [K[28;112H
+         NOMINATED NODE   READINESS GATES
+pod/adminer-6cd689448-gsl2l   1/1     Running       0          5m31s   10.244.0.44   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-5ln4f      1/1     Running       0          33s     10.244.0.52   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-6qqfj      1/1     Running       0          43s     10.244.0.51   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-qbr2j      1/1     Running       0          29s     10.244.0.53   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-ww89j      1/1     Running       0          23s     10.244.0.54   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/front-677f97f59-dhfmk     1/1     Running       0          16s     10.244.0.55   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/front-677f97f59-ktdzn     1/1     Running       0          7s      10.244.0.56   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/front-798779c4cf-ws7g8    1/1     Terminating   0          5m32s   10.244.0.43   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/postgres-0                1/1     Running       0          4m18s   10.244.0.48   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/worker-868c5b5f9d-46wk5   1/1     Running       0          5m30s   10.244.0.46   desktop-control
+[27;100Hl-plane   <none>           <none>
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h
+poddisruptionbudget.policy/api-pdb     3               N/A               1                     5m30s[28;100H
+poddisruptionbudget.policy/front-pdb   1               N/A               1                     5m30s[28;100H
+[?2004h[00:19:56 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C20 : debut du drain a $(date -u +%T) UTC ==="; kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s > preuves/.drain.log 2>&1 & sleep 7; echo "=== C20 : PENDANT le drain ($(date -u +%T) UTC) ==="; kubectl get pods,pdb; kubectl get nodes; wait; echo "=== C20 : FIN du drain ($(date -u +%T) UTC) - sortie de kubectl drain ==="; cat preuves/.drain.log; echo "=== C20 : uncordon et etat APRES ==="; kubectl uncordon desktop-control-plane; kubectl get nodes; sleep 12; kubectl get pods,pdb
+[?2004l=== C20 : debut du drain a 00:20:06 UTC ===
+[1] 4232
+=== C20 : PENDANT le drain (00:20:13 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS        RESTARTS   AGE
+pod/adminer-6cd689448-gsl2l   1/1     Running       0          5m48s
+pod/api-6b955b85df-5ln4f      1/1     Running       0          50s
+pod/api-6b955b85df-6qqfj      1/1     Running       0          60s
+pod/api-6b955b85df-qbr2j      1/1     Terminating   0          46s
+pod/api-6b955b85df-s5gdf      0/1     Pending       0          7s
+pod/api-6b955b85df-ww89j      1/1     Running       0          40s
+pod/front-677f97f59-dhfmk     1/1     Running       0[8C  33s
+pod/front-677f97f59-ktdzn     1/1     Terminating   0          24s
+pod/front-677f97f59-mzv9f     0/1     Pending       0          7s
+pod/postgres-0                1/1     Running       0          4m35s
+pod/worker-868c5b5f9d-46wk5   1/1     Running       0          5m47s
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h
+poddisruptionbudget.policy/api-pdb     3               N/A               0                     5m47s[28;100H
+poddisruptionbudget.policy/front-pdb   1               N/A               0                     5m47s[28;100H
+
+[1]+  Stopped                 kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s > preuves/.drain.log 2>&1
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                    STATUS                     ROLES           AGE   VERSION
+desktop-control-plane   Ready,SchedulingDisabled   control-plane   28d   v1.36.1
+bash: wait: warning: job 1[4232] stopped
+=== C20 : FIN du drain (00:20:14 UTC) - sortie de kubectl drain ===
+node/desktop-control-plane cordoned
+evicting pod ex-41123299/front-677f97f59-ktdzn
+evicting pod ex-41123299/api-6b955b85df-5ln4f
+evicting pod ex-41123299/api-6b955b85df-qbr2j
+evicting pod ex-41123299/api-6b955b85df-ww89j
+evicting pod ex-41123299/api-6b955b85df-6qqfj
+evicting pod ex-41123299/front-677f97f59-dhfmk
+error when evicting pods/"api-6b955b85df-6qqfj" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-677f97f59-dhfmk" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-5ln4f" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-ww89j" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-677f97f59-dhfmk
+evicting pod ex-41123299/api-6b955b85df-ww89j
+evicting pod ex-41123299/api-6b955b85df-6qqfj
+evicting pod ex-41123299/api-6b955b85df-5ln4f
+error when evicting pods/"api-6b955b85df-6qqfj" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-677f97f59-dhfmk" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-ww89j" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-5ln4f" -n "ex-41123299" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+=== C20 : uncordon et etat APRES ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hnode/desktop-control-plane uncordoned
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                    STATUS   ROLES           AGE   VERSION
+desktop-control-plane   Ready    control-plane   28d   v1.36.1
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS        RESTARTS   AGE
+pod/adminer-6cd689448-gsl2l   1/1     Running       0          6m3s
+pod/api-6b955b85df-5ln4f      1/1     Running       0          65s
+pod/api-6b955b85df-6qqfj      1/1     Terminating   0          75s
+pod/api-6b955b85df-s5gdf      1/1     Running       0          22s
+pod/api-6b955b85df-shf9r      0/1     Running       0          5s
+pod/api-6b955b85df-ww89j      1/1     Running       0          55s
+pod/front-677f97f59-brvtr     0/1     Running       0          5s
+pod/front-677f97f59-dhfmk     1/1     Terminating   0          48s
+pod/front-677f97f59-mzv9f     1/1     Running       0          22s
+pod/postgres-0                1/1     Running       0          4m50s
+pod/worker-868c5b5f9d-46wk5   1/1     Running       0          6m2s
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h
+poddisruptionbudget.policy/api-pdb     3               N/A               0                     6m2s [28;100H
+poddisruptionbudget.policy/front-pdb   1               N/A               0                     6m2s [28;100H
+[?2004h[00:20:28 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ jobs; kill %1 2>/dev/null; sleep 1; jobs; echo "=== preparation : etat sain avant la charge ==="; kubectl get pods,pdb
+[?2004l[1]+  Stopped                 kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s > preuves/.drain.log 2>&1
+[1]+  Terminated              kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s > preuves/.drain.log 2>&1
+=== preparation : etat sain avant la charge ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS        RESTARTS   AGE
+pod/adminer-6cd689448-gsl2l   1/1     Running       0          7m46s
+pod/api-6b955b85df-shf9r      1/1     Terminating   0          108s
+pod/api-7dcb4fb5f5-525hf      1/1     Running       0          29s
+pod/api-7dcb4fb5f5-5dvth      1/1     Running       0          9s
+pod/api-7dcb4fb5f5-hzph7      1/1     Running       0          22s
+pod/api-7dcb4fb5f5-mgskt      1/1     Running       0          16s
+pod/front-677f97f59-brvtr     1/1     Running       0          108s
+pod/front-677f97f59-mzv9f     1/1     Running       0          2m5s
+pod/postgres-0                1/1     Running       0          6m33s
+pod/worker-868c5b5f9d-46wk5   1/1     Running       0          7m45s
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h
+poddisruptionbudget.policy/api-pdb     3               N/A               1                     7m45s[28;100H
+poddisruptionbudget.policy/front-pdb   1               N/A               1                     7m45s[28;100H
+[?2004h[00:22:11 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== Ex7 : mise a jour api VERSION=3 ($(date -u +%T) UTC) ==="; kubectl set env deploy/api VERSION=3; kubectl annotate deploy/api --overwrite kubernetes.io/change-cause="v3 : VERSION=3"; kubectl rollout status deploy/api --timeout=180s; echo "=== Ex7 : redemarrage front ($(date -u +%T) UTC) ==="; kubectl rollout restart deploy/front; kubectl rollout status deploy/front --timeout=180s; echo "=== C20 : pods et PDB AVANT maintenance ($(date -u +%T) UTC) ==="; kubectl get pods,pdb -o wide; kubectl get nodes; echo "=== Ex7 : drain selectif ($(date -u +%T) UTC) ==="; kubectl drain desktop-control-plane --pod-selector='app in (api,front)' --ignore-daemonsets --delete-emptydir-data --timeout=90s; echo "code sortie drain=$?"; echo "=== C20 : pods et PDB APRES drain, avant uncordon ($(date -u +%T) UTC) ==="; kubectl get pods,pdb -o wide; kubectl get nodes; echo "=== Ex7 : uncordon ($(date -u +%T) UTC) ==="; kubectl uncordon desktop-control-plane; sleep 12; kubectl get nodes; echo "=== C20 : pods et PDB APRES uncordon ($(date -u +%T) UTC) ==="; kubectl get pods,pdb -o wide
+[?2004l=== Ex7 : mise a jour api VERSION=3 (00:22:35 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api env updated
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/api annotated
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "api" rollout to finish: 1 old replicas are pending termination...
+deployment "api" successfully rolled out
+=== Ex7 : redemarrage front (00:23:02 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hdeployment.apps/front restarted
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hWaiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+deployment "front" successfully rolled out
+=== C20 : pods et PDB AVANT maintenance (00:23:16 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS        RESTARTS   AGE     IP            NODE           [K[28;112H
+         NOMINATED NODE   READINESS GATES
+pod/adminer-6cd689448-gsl2l   1/1     Running       0          8m52s   10.244.0.44   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-4xlqq      1/1     Running       0          28s     10.244.0.69   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-7chn5      1/1     Running       0          35s     10.244.0.68   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-8x2mk      1/1     Running       0          22s     10.244.0.70   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/api-6b955b85df-mjw7n      1/1     Running       0          42s     10.244.0.67   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/front-677f97f59-brvtr     1/1     Terminating   0          2m54s   10.244.0.59   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/front-6b67fd99fc-2jsmt    1/1     Running       0          15s     10.244.0.71   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/front-6b67fd99fc-rx9th    1/1     Running       0          7s      10.244.0.72   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/postgres-0                1/1     Running       0          7m39s   10.244.0.48   desktop-control
+[27;100Hl-plane   <none>           <none>
+pod/worker-868c5b5f9d-46wk5   1/1     Running       0          8m51s   10.244.0.46   desktop-control
+[27;100Hl-plane   <none>           <none>
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h
+poddisruptionbudget.policy/api-pdb     3               N/A               1                     8m51s[28;100H
+poddisruptionbudget.policy/front-pdb   1               N/A               1                     8m51s[28;100H
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                    STATUS   ROLES           AGE   VERSION
+desktop-control-plane   Ready    control-plane   28d   v1.36.1
+=== Ex7 : drain selectif (00:23:17 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hnode/desktop-control-plane cordoned
+evicting pod ex-41123299/front-6b67fd99fc-rx9th
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+evicting pod ex-41123299/api-6b955b85df-4xlqq
+evicting pod ex-41123299/api-6b955b85df-7chn5
+evicting pod ex-41123299/front-677f97f59-brvtr
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+pod/front-677f97f59-brvtr evicted
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+pod/api-6b955b85df-4xlqq evicted
+pod/front-6b67fd99fc-rx9th evicted
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299" (will retry after 5s): Cannot evi
+[27;100Hict pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299" (will retry after 5s): Cannot evict
+[27;100Ht pod as it would violate the pod's disruption budget.
+evicting pod ex-41123299/api-6b955b85df-7chn5
+evicting pod ex-41123299/api-6b955b85df-mjw7n
+evicting pod ex-41123299/front-6b67fd99fc-2jsmt
+evicting pod ex-41123299/api-6b955b85df-8x2mk
+There are pending pods in node "desktop-control-plane" when an error occurred: [error when evicting 
+[27;100H pods/"api-6b955b85df-7chn5" -n "ex-41123299": global timeout reached: 1m30s, error when evicting pod
+[27;100Hds/"api-6b955b85df-mjw7n" -n "ex-41123299": global timeout reached: 1m30s, error when evicting pods/"
+[27;100H"front-6b67fd99fc-2jsmt" -n "ex-41123299": global timeout reached: 1m30s, error when evicting pods/"a
+[27;100Hapi-6b955b85df-8x2mk" -n "ex-41123299": global timeout reached: 1m30s]
+pod/api-6b955b85df-7chn5
+pod/api-6b955b85df-8x2mk
+pod/api-6b955b85df-mjw7n
+pod/front-6b67fd99fc-2jsmt
+error: unable to drain node "desktop-control-plane" due to error: [error when evicting pods/"api-6b9
+[27;100H955b85df-7chn5" -n "ex-41123299": global timeout reached: 1m30s, error when evicting pods/"api-6b955b
+[27;100Hb85df-mjw7n" -n "ex-41123299": global timeout reached: 1m30s, error when evicting pods/"front-6b67fd9
+[27;100H99fc-2jsmt" -n "ex-41123299": global timeout reached: 1m30s, error when evicting pods/"api-6b955b85df
+[27;100Hf-8x2mk" -n "ex-41123299": global timeout reached: 1m30s], continuing command...
+There are pending nodes to be drained:
+ desktop-control-plane[?25l
+error when evicting pods/"api-6b955b85df-7chn5" -n "ex-41123299": global timeout reached: 1m30s     [28;96H[?25h[?25l
+error when evicting pods/"api-6b955b85df-mjw7n" -n "ex-41123299": global timeout reached: 1m30s     [28;96H[?25h[?25l
+error when evicting pods/"front-6b67fd99fc-2jsmt" -n "ex-41123299": global timeout reached: 1m30s   [28;98H[?25h[?25l
+error when evicting pods/"api-6b955b85df-8x2mk" -n "ex-41123299": global timeout reached: 1m30s     [28;96H[?25h
+code sortie drain=1
+=== C20 : pods et PDB APRES drain, avant uncordon (00:24:49 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS    RESTARTS   AGE     IP            NODE               [K[28;116H
+     NOMINATED NODE   READINESS GATES
+pod/adminer-6cd689448-gsl2l   1/1     Running   0          10m     10.244.0.44   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-6b955b85df-67htt      0/1     Pending   0          91s     <none>        <none>             [28;114H
+     <none>           <none>
+pod/api-6b955b85df-7chn5      1/1     Running   0          2m7s    10.244.0.68   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-6b955b85df-8x2mk      1/1     Running   0          114s    10.244.0.70   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-6b955b85df-mjw7n      1/1     Running   0          2m14s   10.244.0.67   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/front-6b67fd99fc-2jsmt    1/1     Running   0          107s    10.244.0.71   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/front-6b67fd99fc-kcp97    0/1     Pending   0          91s     <none>        <none>             [28;114H
+     <none>           <none>
+pod/postgres-0                1/1     Running   0          9m11s   10.244.0.48   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/worker-868c5b5f9d-46wk5   1/1     Running   0          10m     10.244.0.46   desktop-control-pla
+[27;100Hane   <none>           <none>
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h[?25l
+poddisruptionbudget.policy/api-pdb     3               N/A               0                     10m  [28;99H[?25h[?25l
+poddisruptionbudget.policy/front-pdb   1               N/A               0                     10m  [28;99H[?25h
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                    STATUS                     ROLES           AGE   VERSION
+desktop-control-plane   Ready,SchedulingDisabled   control-plane   28d   v1.36.1
+=== Ex7 : uncordon (00:24:50 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hnode/desktop-control-plane uncordoned
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                    STATUS   ROLES           AGE   VERSION
+desktop-control-plane   Ready    control-plane   28d   v1.36.1
+=== C20 : pods et PDB APRES uncordon (00:25:02 UTC) ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                          READY   STATUS    RESTARTS   AGE     IP            NODE               [K[28;116H
+     NOMINATED NODE   READINESS GATES
+pod/adminer-6cd689448-gsl2l   1/1     Running   0          10m     10.244.0.44   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-6b955b85df-67htt      1/1     Running   0          105s    10.244.0.74   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-6b955b85df-7chn5      1/1     Running   0          2m21s   10.244.0.68   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-6b955b85df-8x2mk      1/1     Running   0          2m8s    10.244.0.70   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/api-6b955b85df-mjw7n      1/1     Running   0          2m28s   10.244.0.67   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/front-6b67fd99fc-2jsmt    1/1     Running   0          2m1s    10.244.0.71   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/front-6b67fd99fc-kcp97    1/1     Running   0          105s    10.244.0.73   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/postgres-0                1/1     Running   0          9m25s   10.244.0.48   desktop-control-pla
+[27;100Hane   <none>           <none>
+pod/worker-868c5b5f9d-46wk5   1/1     Running   0          10m     10.244.0.46   desktop-control-pla
+[27;100Hane   <none>           <none>
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h[?25l
+poddisruptionbudget.policy/api-pdb     3               N/A               1                     10m  [28;99H[?25h[?25l
+poddisruptionbudget.policy/front-pdb   1               N/A               1                     10m  [28;99H[?25h
+[?2004h[00:25:03 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ echo "=== C21 : resume des codes HTTP de preuves/charge.log ==="; awk '{print $NF}' preuves/charge.log | sort | uniq -c; echo "total requetes :"; wc -l < preuves/charge.log; echo "premiere / derniere :"; head -1 preuves/charge.log; tail -1 preuves/charge.log; echo "=== Verification finale ==="; kubectl get pods -o wide; kubectl get deploy,sts,pdb; kubectl get hpa; curl.exe -s -o preuves/.page.html http://127.0.0.1:30399/; grep -Ei 'Version|Servi' preuves/.page.html; rm -f preuves/.page.html preuves/.adm.cookies preuves/.adm.html preuves/.sante.txt preuves/.drain.log
+[?2004l=== C21 : resume des codes HTTP de preuves/charge.log ===
+    381 200
+total requetes :
+381
+premiere / derniere :
+1 00:22:21 api-7dcb4fb5f5-hzph7 200
+381 00:25:24 api-6b955b85df-67htt 200
+=== Verification finale ===
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                      READY   STATUS    RESTARTS   AGE     IP            NODE                   [K[28;120H
+ NOMINATED NODE   READINESS GATES
+adminer-6cd689448-gsl2l   1/1     Running   0          11m     10.244.0.44   desktop-control-plane  
+[27;100H  <none>           <none>
+api-6b955b85df-67htt      1/1     Running   0          2m10s   10.244.0.74   desktop-control-plane  
+[27;100H  <none>           <none>
+api-6b955b85df-7chn5      1/1     Running   0          2m46s   10.244.0.68   desktop-control-plane  
+[27;100H  <none>           <none>
+api-6b955b85df-8x2mk      1/1     Running   0          2m33s   10.244.0.70   desktop-control-plane  
+[27;100H  <none>           <none>
+api-6b955b85df-mjw7n      1/1     Running   0          2m53s   10.244.0.67   desktop-control-plane  
+[27;100H  <none>           <none>
+front-6b67fd99fc-2jsmt    1/1     Running   0          2m26s   10.244.0.71   desktop-control-plane  
+[27;100H  <none>           <none>
+front-6b67fd99fc-kcp97    1/1     Running   0          2m10s   10.244.0.73   desktop-control-plane  
+[27;100H  <none>           <none>
+postgres-0                1/1     Running   0          9m50s   10.244.0.48   desktop-control-plane  
+[27;100H  <none>           <none>
+worker-868c5b5f9d-46wk5   1/1     Running   0          11m     10.244.0.46   desktop-control-plane  
+[27;100H  <none>           <none>
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/adminer   1/1     1            1           11m
+deployment.apps/api       4/4     4            4           11m
+deployment.apps/front     2/2     2            2           11m
+deployment.apps/worker    1/1     1            1           11m
+
+NAME                        READY   AGE
+statefulset.apps/postgres   1/1     11m
+[?25l
+NAME                                   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE  [28;99H[?25h[?25l
+poddisruptionbudget.policy/api-pdb     3               N/A               1                     11m  [28;99H[?25h[?25l
+poddisruptionbudget.policy/front-pdb   1               N/A               1                     11m  [28;99H[?25h
+[6n[m]0;C:\Program Files\Docker\Docker\resources\bin\kubectl.exe[?25hNAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+api    Deployment/api   cpu: 3%/60%   4         6         4          11m
+[6n[m]0;C:\Users\HP\AppData\Local\Programs\@codebufffreebuff-desktop\resources\git\ucrt64\bin\curl.exe[?25h<p>[01;31m[KServi[m[K par le Pod : <b>front-6b67fd99fc-kcp97</b></p>
+<p>[01;31m[KVersion[m[K 2</p>
+[?2004h[00:25:29 41123299@DESKTOP-AA78SG1 devoir-k8s-depot-etudiant]$ exit
+[?2004lexit
+
+Script done on 2026-12-24 00:25:38+00:00 [COMMAND_EXIT_CODE="0"]

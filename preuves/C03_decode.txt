@@ -1,3 +1,0 @@
-POSTGRES_USER: iso
-POSTGRES_DB: isi_41123299
-POSTGRES_PASSWORD: 40 bytes (base64 decoded, original length 40)
