@@ -37,7 +37,7 @@ data:
     <h1>ISI-Shop — devoir Kubernetes</h1>
     <p>Matricule 41123299 — Abdou Karime THIAM</p>
     <p>Servi par le Pod : <b><!--# echo var="hostname" --></b></p>
-    <p>Version 1</p>
+    <p>Version 2</p>
     </body>
     </html>
 ---
